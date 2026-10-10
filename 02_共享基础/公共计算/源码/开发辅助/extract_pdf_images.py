@@ -37,6 +37,6 @@ if __name__ == "__main__":
     src_dir = os.environ.get("PDF_SRC_DIR", "")
     if not src_dir:
         raise SystemExit("请先设置环境变量 PDF_SRC_DIR 为 PDF 所在目录（库外路径）")
-    pdf_path = os.path.join(src_dir, "全域数学·几何本源（补卷）(1).pdf")
+    pdf_path = os.path.join(src_dir, "·几何本源（补卷）(1).pdf")
     output_folder = os.path.join(src_dir, "images")
     extract_images_from_pdf
