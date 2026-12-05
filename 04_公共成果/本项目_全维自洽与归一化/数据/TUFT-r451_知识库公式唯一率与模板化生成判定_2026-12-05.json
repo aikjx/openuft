@@ -1,0 +1,153 @@
+{
+ "title": "C 组知识库公式唯一率与模板化生成判定",
+ "round": "r451",
+ "generated": "2026-12-05",
+ "target": "ufthub/02_解压语料/202609_omni_unified_knowledge（1101 md）",
+ "files": 1101,
+ "bytes": 1155213824,
+ "chars": 614497755,
+ "counts": {
+  "boxed": 0,
+  "display": 400000,
+  "bracket": 0,
+  "inline": 1760000,
+  "env": 200000
+ },
+ "unique": {
+  "display": 2,
+  "inline": 512,
+  "env": 1
+ },
+ "rates": {
+  "display_unique_rate": 5e-06,
+  "inline_unique_rate": 0.0002909090909090909,
+  "a_group_boxed_unique_rate": 0.48035714285714287
+ },
+ "files_with_display": 200,
+ "files_template_like": 200,
+ "escape_break_samples": [
+  [
+   "part1_math_vol1.md",
+   "imes"
+  ],
+  [
+   "part1_math_vol1.md",
+   "imes"
+  ],
+  [
+   "part1_math_vol1.md",
+   "imes"
+  ],
+  [
+   "part1_math_vol1.md",
+   "au"
+  ],
+  [
+   "part1_math_vol1.md",
+   "au"
+  ],
+  [
+   "part1_math_vol1.md",
+   "imes"
+  ]
+ ],
+ "unique_formula_chars": 10353,
+ "items": [
+  {
+   "code": "C01",
+   "verdict": "PASS",
+   "text": "`\\boxed` 计数确为 0（该批无此标记）—— 既有读数为真"
+  },
+  {
+   "code": "C02",
+   "verdict": "FAIL",
+   "text": "「C 组无公式」不成立：display 出现 400000 次、inline 1760000 次，均远大于 0"
+  },
+  {
+   "code": "C03",
+   "verdict": "FAIL",
+   "text": "「唯一率正常」不成立：display 唯一率 5.000e-06（2/400000），平均每条被复制 200000 次"
+  },
+  {
+   "code": "C04",
+   "verdict": "PASS",
+   "text": "单文件前 100 条 display 只有 2 种内容 ⇒ 模板复制"
+  },
+  {
+   "code": "C05",
+   "verdict": "PASS",
+   "text": "含 display 的文件 200 个，200 个只有 <=3 种 display ⇒ 全组模板化"
+  },
+  {
+   "code": "C06",
+   "verdict": "FAIL",
+   "text": "检出转义损坏（如 `0imes1=0`：`\\times` 反斜杠丢失）4 处样本"
+  },
+  {
+   "code": "C07",
+   "verdict": "PASS",
+   "text": "唯一率对比：A 组 0.480 vs C 组 5.000e-06（相差 96071 倍 ≈ 5.0 个数量级）"
+  },
+  {
+   "code": "C08",
+   "verdict": "INFO",
+   "text": "实测 6.14 亿字符 = 自述「1 亿字大典」的 6.1 倍；十卷自述各 100 万字（合计 1000 万字）则为 61 倍 ⇒ 规模靠重复堆出"
+  },
+  {
+   "code": "C09",
+   "verdict": "FAIL",
+   "text": "唯一公式字符占全文 1.68e-05（每 100 万字符约 16.8 字符是唯一公式内容）"
+  },
+  {
+   "code": "C10",
+   "verdict": "CORRECTED",
+   "text": "上一轮甲册「C 组叙述型语料」应精确化为：**boxed 为零为真，但公式出现量极大（40 万 display）且唯一率 5e-6** —— 是模板复制，不是「无公式」也不是「叙述为主」"
+  }
+ ],
+ "guards": [
+  {
+   "name": "G01_文件数下限",
+   "pass": true,
+   "detail": "files=1101"
+  },
+  {
+   "name": "G02_字符量级",
+   "pass": true,
+   "detail": "chars=614497755"
+  },
+  {
+   "name": "G03_boxed解析器可用（阳性命中）",
+   "pass": true,
+   "detail": "probe=1, target_boxed=0"
+  },
+  {
+   "name": "G04_display解析非零",
+   "pass": true,
+   "detail": "dd=400000"
+  },
+  {
+   "name": "G05_inline解析非零",
+   "pass": true,
+   "detail": "inline=1760000"
+  },
+  {
+   "name": "G06_字节与字符同量级",
+   "pass": true,
+   "detail": "B/chars=1.88"
+  },
+  {
+   "name": "G07_阳性对照_解析器能分辨3条互异式",
+   "pass": true,
+   "detail": "got=3"
+  },
+  {
+   "name": "G08_单文件模板证据",
+   "pass": true,
+   "detail": "distinct_in_first100=2"
+  }
+ ],
+ "guards_pass": 8,
+ "guards_total": 8,
+ "verdict": "ZERO-BOXED-TRUE--NO-FORMULA-FALSE--UNIQUE-RATE-5E-6--TEMPLATE-COPY--ESCAPE-BROKEN",
+ "elapsed_s": 33.4
+}

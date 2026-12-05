@@ -1,0 +1,266 @@
+\documentclass[UTF8,a4paper,11pt,fontset=none]{ctexart}
+\usepackage{fontspec}
+\setCJKmainfont{Noto Serif CJK SC}
+\setCJKsansfont{Noto Sans CJK SC}
+\setmonofont{DejaVu Sans Mono}
+\usepackage[margin=25mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,longtable,tabularx,array}
+\usepackage{hyperref,xcolor,fancyhdr,enumitem,graphicx}
+\hypersetup{colorlinks=true,linkcolor=blue!60!black,urlcolor=blue!65!black,pdftitle={哥德巴赫猜想的中心差平方筛与确定性素数生成}}
+\linespread{1.18}
+\setlength{\parindent}{2em}
+\setlength{\parskip}{0.28em}
+\allowdisplaybreaks[2]
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{GA V3｜哥德巴赫猜想研究笔记}\fancyhead[R]{2026-11-23}\fancyfoot[C]{\thepage}
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\theoremstyle{definition}\newtheorem{definition}[theorem]{定义}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{说明}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\crt}{\mathrm{CRT}}
+\begin{document}
+\begin{center}
+{\Large\bfseries 哥德巴赫猜想的中心差平方筛：}\par
+\vspace{3mm}
+{\Large\bfseries 局部密度、边界补偿与确定性素数生成}\par
+\vspace{3mm}
+{\large GA V3｜可复现研究论文（开放问题版本）}\par
+\vspace{3mm}
+{\small 2026年11月23日\quad ·\quad 数学推导与可运行代码联合交付}\par
+\end{center}
+\noindent\textbf{研究性质与声明：}本文证明若干\emph{有限计数恒等式及算法正确性命题}，并提供代码进行有界范围验证。本文\textbf{没有证明}二元（强）哥德巴赫猜想，也没有声称得到新的无条件渐近结果或突破筛法奇偶障碍。\par
+\begin{abstract}
+对偶数 $N=2m$ 引入中心差变量 $d$，将奇素数对写为 $(m-d,m+d)$，乘积写为 $m^2-d^2$。本文首先纠正只计算 $d>0$ 时遗漏对角解 $p=q$ 的计数错误；接着给出双侧筛多项式模奇素数的精确根数，基于中国剩余定理导出局部允许密度及逐模类的非渐近误差界；进一步指出普通除数筛会把\emph{恰好等于筛素数的真正素数}误删，故给出严格的边界补偿等式。在此基础上，提供逐个生成素数、分段筛与 $64$ 位确定性 Miller--Rabin 以及两种相互独立的有限哥德巴赫配对算法。全部代码使用 Python 标准库，实现可复现的单元测试、逐偶数有限验证与记录导出。重点讨论为何有限精确判定与 CRT 恒等式不能直接推出对任意大的偶数存在素数分解。
+\end{abstract}
+\noindent\textbf{关键词：}哥德巴赫猜想；素数生成；二元筛；中国剩余定理；局部密度；Miller--Rabin；有限计算验证；奇偶障碍。
+
+\section{问题、记号与已知背景}
+\begin{definition}[强哥德巴赫猜想]
+对每个偶数 $N\ge4$，存在素数 $p,q$ 满足 $N=p+q$。
+\end{definition}
+把有序表示数定义为
+\begin{equation}\label{eq:ordered}
+r_2(N)=\sum_{\substack{p+q=N\\p,q\in\PP}}1,
+\end{equation}
+把无序表示数（$p\le q$）记为 $U(N)$。已知的研究进展包括陈氏定理中充分大偶数的素数加至多两个素因子数表示、以及既有的极大有界计算验证；这些进展不等同于对全部偶数的证明。本文所有新结论均为基础数论可直接证明的有限事实，而非已有的未解无限命题的证明。
+
+对 $N\ge6$，两个素数加数必为奇数：若一个是 $2$，另一个 $N-2$ 为大于 $2$ 的偶数，因而不可能是素数。唯一偶素数配对为 $4=2+2$。
+
+\section{中心差表示与对角项纠正}
+令 $N=2m\ge6$。按大小排序 $p\le q$，唯一地定义
+\begin{equation}\label{eq:center}
+p=m-d,\qquad q=m+d,\qquad d=\frac{q-p}{2}\ge0,
+\qquad pq=m^2-d^2.
+\end{equation}
+因为 $p\ge3$，$d\le m-3$；又因为两个加数都是奇数，$m-d$ 必须为奇数。于是定义有限集合
+\begin{equation}\label{eq:D}
+D_m=\{d\in\ZZ:0\le d\le m-3,\ \ m-d\equiv1\pmod 2\}.
+\end{equation}
+\begin{theorem}[完全且无重的中心计数]\label{th:count}
+对于每个偶数 $N=2m\ge6$，有
+\begin{align}
+U(N)&=\sum_{d\in D_m}\ind_{\PP}(m-d)\ind_{\PP}(m+d),\label{eq:U}\\
+r_2(N)&=2U(N)-\ind_{\PP}(m).\label{eq:r}
+\end{align}
+此外 $U(4)=r_2(4)=1$。
+\end{theorem}
+\begin{proof}
+映射 $d\mapsto(m-d,m+d)$ 把 $D_m$ 中的双素数候选与 $p\le q$ 的奇素数对一一对应。对角解 $d=0$ 恰在 $m$ 为奇素数时出现，且只应在有序表示中计数一次；每个非对角解对应交换次序后的两个有序解，所以 $r_2=2U-\ind_{\PP}(m)$。$N=4$ 特殊处理。
+\end{proof}
+\begin{remark}
+若只取 $d>0$，会漏掉 $6=3+3$、$10=5+5$、$14=7+7$ 等合法表示。因此公式 $r_2(N)=2\sum_{d>0}\cdots$ 对所有偶数\emph{并不正确}。
+\end{remark}
+
+\section{两种直接生成素数的确定性方法}
+\subsection{以先前素数为基础的递推式}
+令 $p_1=2$，定义
+\begin{equation}\label{eq:next}
+p_{k+1}=\min\left\{n>p_k:\ \forall j\le k,\ p_j\nmid n\right\}.
+\end{equation}
+\begin{theorem}[递推式逐个输出素数]\label{th:next}
+假设 $p_1,\ldots,p_k$ 恰为前 $k$ 个素数，则式\eqref{eq:next} 的最小值存在，且是第 $k+1$ 个素数。因此算法仅用整数除法和既有素数列表，即可按升序不重不漏地生成任意指定个数的素数。
+\end{theorem}
+\begin{proof}
+由素数无穷性，$p_k$ 之后存在素数，它显然不被前 $k$ 个素数整除，因此集合非空。设最小的合格 $n$ 是合数，取其一个素因子 $q<n$。若 $q\le p_k$，则 $q$ 属于已知列表，与合格条件矛盾；若 $q>p_k$，则 $q$ 本身也是比 $n$ 更小的合格数，与 $n$ 的最小性矛盾。故 $n$ 必为素数。任何比 $n$ 更大才出现的素数不可能是第 $k+1$ 个。
+\end{proof}
+实现时只需试除 $p_j\le\sqrt n$，原因是每个合数都有不超过其平方根的素因子。\textbf{这是一种真正的素数生成算法，但不代表发现了新的闭式公式。}若只需大量连续素数，以下分段筛更实用。
+
+\subsection{分段埃拉托斯特尼筛}
+给定上界 $X\ge2$ 和分段大小 $B\ge1$，先求出 $p\le\lfloor\sqrt X\rfloor$ 的全部基础素数；然后对每段 $[L,H]$，对每个 $p\le\sqrt H$ 标记所有 $p$ 的倍数，从 $\max(p^2,\lceil L/p\rceil p)$ 开始。输出未标记的整数。
+\begin{theorem}[分段筛的正确性]
+算法在 $[2,X]$ 内不重不漏地输出所有素数，且在只存当前区间标记的实现中，附加空间为 $O(B+\sqrt X)$ 量级（基础素数列表与其筛初始化计入其中）。
+\end{theorem}
+\begin{proof}
+没有素数会在其自身所在位置被标记，因为基础素数 $p$ 的标记从 $p^2$ 开始，其他素数也不可能整除它。任一合数 $n\le X$ 必有素因子 $p\le\sqrt n\le\sqrt X$，因而在所属分段被对应基础素数标记。各分段不重叠，故枚举完备且无重复。
+\end{proof}
+
+\subsection{$64$ 位独立素性检查}
+包内同时实现无范围限制、但较慢的确定性试除函数，以及对 $0\le n<2^{64}$ 采用固定七底数
+\begin{equation}\label{eq:bases}
+2,\ 325,\ 9375,\ 28178,\ 450775,\ 9780504,\ 1795265022
+\end{equation}
+的确定性 Miller--Rabin 实现。七底数覆盖 $64$ 位无符号整数的性质是外部已知的有限范围结果，本文\emph{没有重新证明}这套最小见证基的完备性。程序对范围外输入明确报错，不会把随机素性测试误报为无条件确定性证明。见文献\cite{mr64}。
+
+\section{双侧差平方筛的局部根数}
+对于 $N=2m\ge6$，定义多项式
+\begin{equation}
+F_m(d)=m^2-d^2=(m-d)(m+d).
+\end{equation}
+对奇素数 $\ell$，记其模 $\ell$ 的零点数
+\begin{equation}
+\omega_m(\ell)=\#\{d\pmod\ell:\ F_m(d)\equiv0\pmod\ell\}.
+\end{equation}
+\begin{lemma}[局部根数公式]\label{lem:root}
+对每个奇素数 $\ell$，
+\begin{equation}\label{eq:omega}
+\omega_m(\ell)=\begin{cases}1,&\ell\mid m,\\ 2,&\ell\nmid m.\end{cases}
+\end{equation}
+\end{lemma}
+\begin{proof}
+$F_m(d)\equiv0$ 当且仅当 $d\equiv m$ 或 $d\equiv-m\pmod\ell$。若两根相同，则 $2m\equiv0\pmod\ell$；由于 $\ell$ 为奇素数，这等价于 $\ell\mid m$。否则两根互异。
+\end{proof}
+定义仅排除小\emph{奇}素因子的筛函数
+\begin{equation}\label{eq:hz}
+H_z(d)=\prod_{\substack{3\le\ell\le z\\\ell\in\PP}}
+\left(1-\ind_{\ell\mid F_m(d)}\right),\qquad z\ge2.
+\end{equation}
+令 $L=m-3$，并定义粗筛存活数
+\begin{equation}\label{eq:Sz}
+S_m(z)=\sum_{d\in D_m}H_z(d).
+\end{equation}
+$S_m(z)$ 只统计\emph{双方均无不超过 $z$ 的奇素因子}的候选，不可在 $z$ 很小时称为双素数对数。
+
+\section{中国剩余定理：精确局部密度与有限误差}
+定义
+\begin{equation}\label{eq:QA}
+Q_z=2\prod_{\substack{3\le\ell\le z\\\ell\in\PP}}\ell,
+\qquad A_m(z)=\prod_{\substack{3\le\ell\le z\\\ell\in\PP}}\bigl(\ell-\omega_m(\ell)\bigr).
+\end{equation}
+模 $2$ 的奇偶条件 $m-d\equiv1\pmod2$ 给出一个允许类；模每个奇素数 $\ell$ 给出 $\ell-\omega_m(\ell)$ 个允许类。不同素数模数两两互素。
+\begin{theorem}[CRT 存活类数及非渐近误差]\label{th:CRT}
+模 $Q_z$ 恰有 $A_m(z)$ 个满足奇偶和全部筛条件的类。因而定义
+\begin{equation}\label{eq:delta}
+\delta_m(z)=\frac{A_m(z)}{Q_z}
+=\frac12\prod_{\substack{3\le\ell\le z\\\ell\in\PP}}
+\left(1-\frac{\omega_m(\ell)}\ell\right),
+\end{equation}
+则
+\begin{equation}\label{eq:crtcount}
+\boxed{\ S_m(z)=(L+1)\delta_m(z)+E_m(z),\qquad |E_m(z)|\le A_m(z).\ }
+\end{equation}
+\end{theorem}
+\begin{proof}
+CRT 给出 $A_m(z)$ 个互不相同的模 $Q_z$ 允许类。每个固定类在整数区间 $[0,L]$ 内出现的次数与 $(L+1)/Q_z$ 相差小于 $1$。将 $A_m(z)$ 个类的误差相加取绝对值，得到\eqref{eq:crtcount}。
+\end{proof}
+\begin{remark}[为什么误差界不解决哥德巴赫]
+式\eqref{eq:crtcount}是精确的有限区间公式，却不保证 $S_m(z)>0$：其误差允许与主项同量级甚至更大。尤其当 $z$ 接近 $\sqrt N$ 时，$Q_z$ 与 $A_m(z)$ 快速增长；无法仅凭式\eqref{eq:crtcount}得出所有 $m$ 的正下界。这不是一个已经解决筛法奇偶障碍的估计。
+\end{remark}
+
+\section{关键边界修复：整除小素数不等于合数}
+粗筛的一个重要细节是：若某个因子\emph{本身就是}不超过 $z$ 的素数，则它当然被自身整除，会被 $H_z$ 删去。因此即使 $z$ 已经覆盖了每个合数可能具有的小素因子，$S_m(z)$ 也不总等于真正的双素数表示数。
+
+例如 $14=3+11=7+7$。在 $z=3$ 的普通整除筛中，$3+11$ 被排除，因为 $3\mid 3\cdot11$；但这显然是一个合法素数对。因此定义小素数边界补偿项
+\begin{equation}\label{eq:B}
+B_m(z)=\sum_{\substack{d\in D_m\\m-d\le z}}
+\ind_{\PP}(m-d)\ind_{\PP}(m+d).
+\end{equation}
+\begin{theorem}[有限双素数计数的精确恢复]\label{th:boundary}
+设 $N=2m\ge6$ 且 $z=\lfloor\sqrt{N-3}\rfloor$。则
+\begin{equation}\label{eq:correct}
+\boxed{\ U(N)=S_m(z)+B_m(z).\ }
+\end{equation}
+更一般地，任意 $z\ge\lfloor\sqrt{N-3}\rfloor$ 也成立。
+\end{theorem}
+\begin{proof}
+对 $d\in D_m$，设 $a=m-d$、$b=m+d$。则 $3\le a\le b\le N-3$，且 $a,b$ 为奇数。若 $H_z(d)=1$，$a,b$ 均无不超过 $z$ 的素因子；由于每个不超过 $N-3$ 的奇合数都有一个不超过 $\lfloor\sqrt{N-3}\rfloor\le z$ 的奇素因子，所以 $a,b$ 都是素数，而且都大于 $z$。反过来，若 $a,b$ 都是素数且 $a>z$，没有不超过 $z$ 的素数能整除它们，故 $H_z(d)=1$。余下双素数对恰满足较小素数 $a\le z$，由 $B_m(z)$ 唯一计入；两部分互不相交，遂得等式。
+\end{proof}
+将\eqref{eq:crtcount}代入\eqref{eq:correct}，得到另一个严格的有限恒等式
+\begin{equation}\label{eq:finalexact}
+\boxed{\ U(N)=(m-2)\delta_m(z)+E_m(z)+B_m(z),\quad
+ |E_m(z)|\le A_m(z),\quad z=\lfloor\sqrt{N-3}\rfloor.\ }
+\end{equation}
+其中 $m-2=L+1$。恒等式给出严格算法，并\emph{没有}给出 $U(N)>0$ 的普适证明。
+
+\section{大因子误判的显式反例}
+取 $N=1000,m=500,d=27$，则
+\begin{equation}
+m-d=473=11\cdot43,\qquad m+d=527=17\cdot31.
+\end{equation}
+这两个数都不是 $3$ 或 $5$ 的倍数，所以 $H_5(27)=1$，但二者都是合数。该反例否定的是\emph{小素数筛存活即为双素数}的错误推论，\textbf{不是}对哥德巴赫猜想的反例。当 $z=\lfloor\sqrt{997}\rfloor=31$ 时，该候选被正确排除。
+
+\section{局部奇异因子、启发式与当前证明障碍}
+对 $\ell\nmid m$，模 $\ell$ 的允许比例为 $1-2/\ell$；对 $\ell\mid m$，则是 $1-1/\ell$。与两个随机整数各自非 $\ell$ 倍数的基线 $(1-1/\ell)^2$ 比较，得到局部修正因子
+\begin{equation}\label{eq:localcorrection}
+\frac{1-\omega_m(\ell)/\ell}{(1-1/\ell)^2}=
+\begin{cases}
+1-\dfrac1{(\ell-1)^2},&\ell\nmid m,\\[4pt]
+\dfrac\ell{\ell-1},&\ell\mid m.
+\end{cases}
+\end{equation}
+将含 $\ell\mid m$ 的因素与通常因素相除，得到比例 $(\ell-1)/(\ell-2)$；这与 Hardy--Littlewood 素数对启发式中的奇异级数局部因子相一致。\textbf{局部乘积的代数计算是已证明事实；由它断言 $U(N)$ 具有某个逐个 $N$ 的渐近主项则不是本文的定理。}
+
+欲证明所有充分大偶数的哥德巴赫分解，必须建立对每个 $N$ 适用的下界，或者严格控制圆法展开中的次弧余项。对整数的纯整除筛不能简单越过素数/半素数的奇偶障碍。在当前研究中，尚未得到严格的 $U(N)>0$ 统一下界。
+
+\section{算法、交叉验证与实测结果}
+\subsection{四类独立性检查}
+\begin{enumerate}[label=(\arabic*)]
+\item \textbf{素数生成器交叉核对：}逐个素数生成器、普通埃氏筛和分段筛所给出的有限素数清单一致。
+\item \textbf{素性检测边界：}对小整数、Carmichael 数、已知强伪素数、$2^{64}-1$ 和大 $64$ 位素数做回归；对超出 $64$ 位定义域的输入拒绝确定性七底数判断。
+\item \textbf{中心算法比对：}双侧筛加小素数边界补偿所列出的无序对，与独立普通埃氏筛直接生成的所有无序对完全一致。
+\item \textbf{CRT 恒等式：}分别从允许同余类计数和直接筛选计算 $S_m(z)$，再检查有限误差不超过 $A_m(z)$。
+\end{enumerate}
+
+\subsection{本次可复现实验}
+随附程序在 Python 3.13.5 / Linux 环境中运行，全部 $12$ 项单元测试通过；在偶数区间 $4\le N\le200000$（共 $99999$ 个偶数）均找到可复核的素数分解，没有在\emph{该有限范围}发现反例。普通埃氏筛与分段筛在 $X=100000$ 的结果一致，共 $9592$ 个素数。实验记录附在 \texttt{results/} 文件夹。
+\begin{center}\small
+\begin{tabular}{@{}r r r l@{}}\toprule
+$N$ & 无序对数 $U(N)$ & 有序对数 $r_2(N)$ & 一个可核查素数分解\\\midrule
+$4$ & 1 & 1 & $2+2$\\
+$6$ & 1 & 1 & $3+3$\\
+$10$ & 2 & 3 & $3+7$\\
+$30$ & 3 & 6 & $7+23$\\
+$100$ & 6 & 12 & $3+97$\\
+$1000$ & 28 & 56 & $3+997$\\
+$10000$ & 127 & 254 & $59+9941$\\
+$100000$ & 810 & 1620 & $11+99989$\\
+$200000$ & 1417 & 2834 & $67+199933$\\\bottomrule
+\end{tabular}
+\end{center}
+\begin{remark}
+这里的 $99999$ 个偶数检查是\emph{本包代码的实测结果}，不是对既有大规模计算验证工作的重新实现。结果不能从 $200000$ 外推到无穷大。
+\end{remark}
+
+\section{复现步骤与计算边界}
+在解压目录内运行下列命令（无第三方运行依赖）：
+\begin{quote}\ttfamily\small
+PYTHONPATH=src python -m goldbach\_lab primes --method incremental --count 25\\
+PYTHONPATH=src python -m goldbach\_lab primes --method segmented --limit 100000\\
+PYTHONPATH=src python -m goldbach\_lab goldbach --even 1000 --method centered\\
+PYTHONPATH=src python -m goldbach\_lab density --even 1000 --z 7\\
+PYTHONPATH=src python scripts/run\_all.py
+\end{quote}
+Windows PowerShell 可使用 \texttt{\$env:PYTHONPATH="src"}；也可使用包内的 \texttt{run.bat}。详见 \texttt{README.md}。
+
+\section{结论与下一轮研究议程}
+本文给出了以下\emph{完全可复核}的结论：
+\begin{enumerate}[label=\arabic*.]
+\item 完整中心计数公式\eqref{eq:U}--\eqref{eq:r}，显式包含对角解。
+\item 局部根数定理\eqref{eq:omega}、CRT 精确允许类数与有限区间误差\eqref{eq:crtcount}。
+\item 边界补偿定理\eqref{eq:correct}，避免把真实小素数误判为合数。
+\item 可运行的确定性素数生成与两路有限哥德巴赫计数，附自动化测试及 JSON 记录。
+\end{enumerate}
+未解决的关键是：\textbf{在不直接运行有限判定的情况下，对每个充分大 $N$ 给出严格、非平凡的正下界 $U(N)>0$。} 下一轮应研究能否从有效素数分布估计获得可用于\emph{逐个偶数}的余项控制；或从双侧筛的覆盖重叠获取真正突破奇偶障碍的额外算术信息。任何此类结论均须独立证明，不能由数值拟合或启发式替代。
+
+\begin{thebibliography}{9}\small
+\bibitem{osilva} T. Oliveira e Silva, S. Herzog, S. Pardi, \emph{Empirical verification of the even Goldbach conjecture and computation of prime gaps up to $4\cdot10^{18}$}, Mathematics of Computation 83 (2014), 2033--2060. \url{https://doi.org/10.1090/S0025-5718-2013-02787-1}.
+\bibitem{chen} J.-R. Chen, \emph{On the representation of a larger even integer as the sum of a prime and the product of at most two primes}, Sci. Sinica 16 (1973), 157--176. 一篇后续可访问的证明：\url{https://www.numdam.org/article/AST_1975__24-25__281_0.pdf}.
+\bibitem{explicit} M. Bordignon, D. R. Johnston, V. Starichkova, \emph{An explicit version of Chen's theorem}, Bull. Aust. Math. Soc. 105 (2022), 344--346. \url{https://arxiv.org/abs/2207.09452}.
+\bibitem{mr64} Miller--Rabin fixed-basis record (seven-base deterministic bound for unsigned 64-bit integers), \url{https://miller-rabin.appspot.com/}; also see KACTL, \url{https://github.com/kth-competitive-programming/kactl}.
+\bibitem{helfgott} H. Helfgott, \emph{The ternary Goldbach problem}, Oberwolfach Snapshots (2014), \url{https://publications.mfo.de/handle/mfo/429}.
+\end{thebibliography}
+\end{document}

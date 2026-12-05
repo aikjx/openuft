@@ -9,6 +9,8 @@
 
 以中文目录组织全球研究路线、独立候选体系、共享方法和可复核成果。现有本地体系与外部理论分别登记，数学证明、计算结果和物理证据分别审查。
 
+[ROOT 与 openuft 综合研究](04_公共成果/ROOT_综合研究/README.md) · [研究论文](04_公共成果/ROOT_综合研究/paper.md) · [《从场方程到可检验的统一》](书籍/07_ROOT统一场论_方程与证据/book.md)
+
 [全球研究路线](05_全球研究/02_全球路线/README.md) · [独立体系分类](01_独立体系/TYPE_INDEX.md) · [完整目录](INDEX.md) · [参与贡献](CONTRIBUTING.md) · [GitHub 独立仓库](https://github.com/aikjx/openuft)
 
 | 目录 | 内容 |

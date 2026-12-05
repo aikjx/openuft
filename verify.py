@@ -140,6 +140,7 @@ def main():
         if not directory.is_dir(): continue
         parts = directory.relative_to(ROOT).parts
         if parts[0].startswith('.') or '__pycache__' in parts: continue
+        if is_tooling(parts): continue
         # 前端工程依赖与构建产物不是本库资料目录，不参与"中文目录名"与断链治理
         if set(x.lower() for x in parts) & {'node_modules', 'dist', '.vite', '.cache'}: continue
         # code/ 是前端工程根（openuft/code）：src/components/views 等英文目录名是前端工程惯例，

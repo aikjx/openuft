@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="zh" xml:lang="zh">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <meta name="author" content="openuft 项目" />
+  <meta name="dcterms.date" content="2026-12-04" />
+  <title>从场方程到可检验的统一</title>
+  
+<style>
+:root{color:#19243a}
+html,body{margin:0;padding:0}
+body{font:10.25pt/1.65 "Microsoft YaHei","Noto Sans CJK SC",sans-serif;
+     box-sizing:border-box;max-width:52rem;margin:0 auto;padding:2rem 1.35rem;background:#fff}
+header#title-block-header{border-top:3px solid #18386e;padding-top:13pt;margin:0 0 18pt}
+header h1.title{border:0;margin:0 0 5pt;font-size:23pt;line-height:1.32}
+header p.subtitle{font-size:12pt;font-weight:600;color:#284f87;margin:0 0 7pt}
+header p.author,header p.date{margin:0;font-size:9pt;color:#42546b}
+nav#TOC{border-left:2px solid #7896bf;margin-bottom:18pt;padding:0 9pt;font-size:9pt}
+nav#TOC ul{list-style-type:none;margin:0;padding-left:12pt}
+nav#TOC a{color:#274e81}
+h1,h2,h3{break-after:avoid;color:#193761;line-height:1.35}
+h1{font-size:18pt;margin:17pt 0 8pt;border-bottom:1px solid #bbcadc;padding-bottom:4pt}
+h2{font-size:14pt;margin:13pt 0 6pt}
+h3{font-size:11.5pt;margin:10pt 0 4pt}
+p,li{orphans:2;widows:2}
+p{margin:0 0 7pt}
+a{color:#234d89;text-decoration:none;overflow-wrap:anywhere}
+math{font-family:"Cambria Math","STIX Two Math",math}
+math[display="block"]{margin:8pt auto}
+div.math,span.math.display{break-inside:avoid;max-width:100%}
+table{border-collapse:collapse;width:100%;margin:10pt 0;font-size:8.7pt}
+thead{background:#e9f0f9}
+th,td{text-align:left;vertical-align:top;padding:4pt 6pt;border-bottom:1px solid #b1c1d3}
+tr{break-inside:avoid}
+@page{size:A4;margin:14mm 16mm 16mm}
+@media print{body{max-width:none;margin:0;padding:0}}
+</style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">从场方程到可检验的统一</h1>
+<p class="subtitle">openuft 与 ROOT 统一场论研究全书</p>
+<p class="author">openuft 项目</p>
+<p class="date">2026-12-04</p>
+</header>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#导读" id="toc-导读">导读</a></li>
+<li><a href="#第一编-场力和几何"
+id="toc-第一编-场力和几何">第一编　场、力和几何</a>
+<ul>
+<li><a href="#第-1-章-可测量量与定义" id="toc-第-1-章-可测量量与定义">第
+1 章　可测量量与定义</a></li>
+<li><a href="#第-2-章-螺旋光速与洛伦兹变换"
+id="toc-第-2-章-螺旋光速与洛伦兹变换">第 2
+章　螺旋、光速与洛伦兹变换</a></li>
+<li><a href="#第-3-章-量纲常数和输入账"
+id="toc-第-3-章-量纲常数和输入账">第 3 章　量纲、常数和输入账</a></li>
+</ul></li>
+<li><a href="#第二编-共同作用量与标准物理"
+id="toc-第二编-共同作用量与标准物理">第二编　共同作用量与标准物理</a>
+<ul>
+<li><a href="#第-4-章-从作用量到爱因斯坦与规范场"
+id="toc-第-4-章-从作用量到爱因斯坦与规范场">第 4
+章　从作用量到爱因斯坦与规范场</a></li>
+<li><a href="#第-5-章-弱强与电磁扇区" id="toc-第-5-章-弱强与电磁扇区">第
+5 章　弱、强与电磁扇区</a></li>
+<li><a href="#第-6-章-对称性守恒与电磁曲率"
+id="toc-第-6-章-对称性守恒与电磁曲率">第 6
+章　对称性、守恒与电磁曲率</a></li>
+</ul></li>
+<li><a href="#第三编-候选机制与量子一致性"
+id="toc-第三编-候选机制与量子一致性">第三编　候选机制与量子一致性</a>
+<ul>
+<li><a href="#第-7-章-为什么共同作用量允许独立耦合"
+id="toc-第-7-章-为什么共同作用量允许独立耦合">第 7
+章　为什么共同作用量允许独立耦合</a></li>
+<li><a href="#第-8-章-手征代数与粒子谱"
+id="toc-第-8-章-手征代数与粒子谱">第 8 章　手征、代数与粒子谱</a></li>
+<li><a href="#第-9-章-谱作用量重整化与引力量子化"
+id="toc-第-9-章-谱作用量重整化与引力量子化">第 9
+章　谱作用量、重整化与引力量子化</a></li>
+<li><a href="#第-10-章-r19-带电模型的可证结论"
+id="toc-第-10-章-r19-带电模型的可证结论">第 10 章　R19
+带电模型的可证结论</a></li>
+</ul></li>
+<li><a href="#第四编-观测复现与边界"
+id="toc-第四编-观测复现与边界">第四编　观测、复现与边界</a>
+<ul>
+<li><a href="#第-11-章-近地联合观测" id="toc-第-11-章-近地联合观测">第
+11 章　近地联合观测</a></li>
+<li><a href="#第-12-章-如何审计一次物理突破"
+id="toc-第-12-章-如何审计一次物理突破">第 12
+章　如何审计一次物理突破</a></li>
+<li><a href="#附录-复现入口与关键关系"
+id="toc-附录-复现入口与关键关系">附录　复现入口与关键关系</a></li>
+</ul></li>
+</ul>
+</nav>
+<h2 id="导读">导读</h2>
+<p>这本书沿着一条可以逐段复核的路线展开。先用测量规定什么是场和力，由共同作用量推出经典方程，再检查对称性、粒子谱和量子一致性，最后把候选模型化为可与数据比较的数值。它沿用
+openuft
+各体系自己的假设和历史记录。共同使用符号不赋予不同模型共同的物理身份。本文采用
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">c=1</annotation></semantics></math>，维持
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ℏ</mi><annotation encoding="application/x-tex">\hbar</annotation></semantics></math>
+和
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>G</mi><annotation encoding="application/x-tex">G</annotation></semantics></math>
+的独立量纲。具体数值转换到 SI 时显式恢复
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>c</mi><annotation encoding="application/x-tex">c</annotation></semantics></math>。</p>
+<p>读者可用四种问题追踪每一章。方程在什么假设下成立？哪一量被当作输入？用什么可观测量检验？什么结果会让这条路线被排除？<a
+href="../../04_公共成果/ROOT_综合研究/paper.md">论文</a>给出核心证明，<a
+href="../../04_公共成果/ROOT_综合研究/CATALOG.md">研究目录</a>回链到所有已登记模块及可见批次。</p>
+<h1 id="第一编-场力和几何">第一编　场、力和几何</h1>
+<h2 id="第-1-章-可测量量与定义">第 1 章　可测量量与定义</h2>
+<p>一条世界线的坐标加速度依赖坐标。自由落体的四加速度
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>a</mi><mi>μ</mi></msup><mo>=</mo><msup><mi>u</mi><mi>ν</mi></msup><msub><mi>∇</mi><mi>ν</mi></msub><msup><mi>u</mi><mi>μ</mi></msup></mrow><annotation encoding="application/x-tex">a^\mu=u^\nu\nabla_\nu u^\mu</annotation></semantics></math>
+为零，临近自由落体的分离向量
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>ξ</mi><mi>μ</mi></msup><annotation encoding="application/x-tex">\xi^\mu</annotation></semantics></math>
+仍可满足
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>D</mi><mn>2</mn></msup><msup><mi>ξ</mi><mi>μ</mi></msup><mi>/</mi><mi>d</mi><msup><mi>s</mi><mn>2</mn></msup><mo>=</mo><mi>−</mi><msup><mi>R</mi><mi>μ</mi></msup><msub><mrow></mrow><mrow><mi>α</mi><mi>ν</mi><mi>β</mi></mrow></msub><msup><mi>u</mi><mi>α</mi></msup><msup><mi>ξ</mi><mi>ν</mi></msup><msup><mi>u</mi><mi>β</mi></msup></mrow><annotation encoding="application/x-tex">D^2\xi^\mu/ds^2=-R^\mu{}_{\alpha\nu\beta}u^\alpha\xi^\nu u^\beta</annotation></semantics></math>。前者与局域加速度计相关，后者与潮汐相关。在旋转坐标中出现的离心、科里奥利项可以与平直
+Riemann
+张量并存。由流动速度场构造度规时，需要先算曲率与约束，再决定它表示坐标选取、物质源还是新增自由度。R10
+的 ADM 反演属于已假定约束的重述，能够检验后台计算的一致性。</p>
+<p>力可按测量尺度理解。基本相互作用对应场的耦合，剩余核力源自有色物质的低能有效相互作用，材料支撑力涉及电磁与量子统计。静态传播子
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><msup><mi>𝐤</mi><mn>2</mn></msup><mo>+</mo><msup><mi>ℓ</mi><mrow><mi>−</mi><mn>2</mn></mrow></msup><msup><mo stretchy="false" form="postfix">)</mo><mrow><mi>−</mi><mn>1</mn></mrow></msup></mrow><annotation encoding="application/x-tex">(\mathbf k^2+\ell^{-2})^{-1}</annotation></semantics></math>
+的三维傅里叶变换为
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>e</mi><mrow><mi>−</mi><mi>r</mi><mi>/</mi><mi>ℓ</mi></mrow></msup><mi>/</mi><mo stretchy="false" form="prefix">(</mo><mn>4</mn><mi>π</mi><mi>r</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">e^{-r/\ell}/(4\pi r)</annotation></semantics></math>，由径向积分
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mo>∫</mo><mn>0</mn><mi>∞</mi></msubsup><mi>k</mi><mi>sin</mi><mo>&#8289;</mo><mo stretchy="false" form="prefix">(</mo><mi>k</mi><mi>r</mi><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mo stretchy="false" form="prefix">(</mo><msup><mi>k</mi><mn>2</mn></msup><mo>+</mo><msup><mi>ℓ</mi><mrow><mi>−</mi><mn>2</mn></mrow></msup><mo stretchy="false" form="postfix">)</mo><mspace width="0.167em"></mspace><mi>d</mi><mi>k</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mi>π</mi><mi>/</mi><mn>2</mn><mo stretchy="false" form="postfix">)</mo><msup><mi>e</mi><mrow><mi>−</mi><mi>r</mi><mi>/</mi><mi>ℓ</mi></mrow></msup></mrow><annotation encoding="application/x-tex">\int_0^\infty k\sin(kr)/(k^2+\ell^{-2})\,dk=(\pi/2)e^{-r/\ell}</annotation></semantics></math>
+得到。该形状控制单粒子交换的领先长距项，源张量、耦合常数和谱仍要由作用量决定。</p>
+<h2 id="第-2-章-螺旋光速与洛伦兹变换">第 2
+章　螺旋、光速与洛伦兹变换</h2>
+<p>设
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>𝐫</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mi>R</mi><mi>cos</mi><mo>&#8289;</mo><mi>ω</mi><mi>t</mi><mo>,</mo><mi>R</mi><mi>sin</mi><mo>&#8289;</mo><mi>ω</mi><mi>t</mi><mo>,</mo><mi>p</mi><mi>t</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\mathbf r(t)=(R\cos \omega t,R\sin \omega t,pt)</annotation></semantics></math>，且
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>R</mi><mn>2</mn></msup><msup><mi>ω</mi><mn>2</mn></msup><mo>+</mo><msup><mi>p</mi><mn>2</mn></msup><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">R^2\omega^2+p^2=1</annotation></semantics></math>。速度与加速度内积为零，曲率
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>κ</mi><mo>=</mo><mo stretchy="false" form="prefix">|</mo><msup><mi>𝐫</mi><mo>″</mo></msup><mo stretchy="false" form="prefix">|</mo><mo>=</mo><mi>R</mi><msup><mi>ω</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">\kappa=|\mathbf r&#39;&#39;|=R\omega^2</annotation></semantics></math>。把
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>𝐫</mi><mo>‴</mo></msup><annotation encoding="application/x-tex">\mathbf r&#39;&#39;&#39;</annotation></semantics></math>
+代入
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>τ</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><msup><mi>𝐫</mi><mo>′</mo></msup><mo>×</mo><msup><mi>𝐫</mi><mo>″</mo></msup><mo stretchy="false" form="postfix">)</mo><mo>⋅</mo><msup><mi>𝐫</mi><mo>‴</mo></msup><mi>/</mi><mo stretchy="false" form="prefix">|</mo><msup><mi>𝐫</mi><mo>′</mo></msup><mo>×</mo><msup><mi>𝐫</mi><mo>″</mo></msup><msup><mo stretchy="false" form="prefix">|</mo><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">\tau=(\mathbf r&#39;\times \mathbf r&#39;&#39;)\cdot\mathbf r&#39;&#39;&#39;/|\mathbf r&#39;\times \mathbf r&#39;&#39;|^2</annotation></semantics></math>，在
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mi>ω</mi><mo>≠</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">R\omega\ne0</annotation></semantics></math>
+时得
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>τ</mi><mo>=</mo><mi>p</mi><mi>ω</mi></mrow><annotation encoding="application/x-tex">\tau=p\omega</annotation></semantics></math>，由此
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>ω</mi><mn>2</mn></msup><mo>=</mo><msup><mi>κ</mi><mn>2</mn></msup><mo>+</mo><msup><mi>τ</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">\omega^2=\kappa^2+\tau^2</annotation></semantics></math>。曲线三维曲率挠率的结论依赖所选时间切片。</p>
+<p>沿轴速度
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>β</mi><annotation encoding="application/x-tex">\beta</annotation></semantics></math>
+的 boost 将
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math>
+变为
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>t</mi><mo>′</mo></msup><mo>=</mo><mi>γ</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>β</mi><mi>p</mi><mo stretchy="false" form="postfix">)</mo><mi>t</mi></mrow><annotation encoding="application/x-tex">t&#39;=\gamma(1-\beta p)t</annotation></semantics></math>，轴速变为
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>p</mi><mo>−</mo><mi>β</mi><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>β</mi><mi>p</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(p-\beta)/(1-\beta p)</annotation></semantics></math>。选
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>β</mi><mo>=</mo><mi>p</mi></mrow><annotation encoding="application/x-tex">\beta=p</annotation></semantics></math>
+则轴向漂移消失。三维螺旋比值
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>κ</mi><mi>/</mi><mi>τ</mi></mrow><annotation encoding="application/x-tex">\kappa/\tau</annotation></semantics></math>
+因此无法直接作为观察者无关的精细结构常数。若把这个参数化当作光子真实时空路径，切向量虽然具有零洛伦兹范数，横向四加速度仍保持非零，违反平直真空自由零测地线。把螺旋改为内部自由度有理论空间，但需给出联络、表示、辛或量子结构以及耦合测量的规则。</p>
+<p>三维电、磁和重力矢量的方向也依观察者、源和几何。平面电磁波中
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>𝐄</mi><mo>⟂</mo><mi>𝐁</mi></mrow><annotation encoding="application/x-tex">\mathbf E\perp\mathbf B</annotation></semantics></math>，静止带电球外的电、引力场却同沿径向。任何“普遍垂直”的公设都必须通过这个最小反例。</p>
+<h2 id="第-3-章-量纲常数和输入账">第 3 章　量纲、常数和输入账</h2>
+<p>以质量
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>M</mi><annotation encoding="application/x-tex">M</annotation></semantics></math>
+与长度
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>L</mi><annotation encoding="application/x-tex">L</annotation></semantics></math>
+为独立维数，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mi>ℏ</mi><mo stretchy="false" form="postfix">]</mo><mo>=</mo><mi>M</mi><mi>L</mi></mrow><annotation encoding="application/x-tex">[\hbar]=ML</annotation></semantics></math>、<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mi>G</mi><mo stretchy="false" form="postfix">]</mo><mo>=</mo><mi>L</mi><mi>/</mi><mi>M</mi></mrow><annotation encoding="application/x-tex">[G]=L/M</annotation></semantics></math>。量纲矩阵至少保留这两行，合并成一个能量指数会丢掉判断
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>G</mi><annotation encoding="application/x-tex">G</annotation></semantics></math>
+是否被偷偷回填所需的信息。用
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>m</mi><mi>P</mi><mn>2</mn></msubsup><mo>=</mo><mi>ℏ</mi><mi>/</mi><mi>G</mi></mrow><annotation encoding="application/x-tex">m_P^2=\hbar/G</annotation></semantics></math>
+定义普朗克质量再反解
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>G</mi><annotation encoding="application/x-tex">G</annotation></semantics></math>，只是在变换输入。若候选独立求出某个物理尺度
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>L</mi><mo>*</mo></msub><annotation encoding="application/x-tex">L_*</annotation></semantics></math>，再给出无量纲系数
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>γ</mi><annotation encoding="application/x-tex">\gamma</annotation></semantics></math>，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>G</mi><mo>=</mo><mi>γ</mi><msubsup><mi>L</mi><mo>*</mo><mn>2</mn></msubsup><mi>/</mi><mi>ℏ</mi></mrow><annotation encoding="application/x-tex">G=\gamma L_*^2/\hbar</annotation></semantics></math>
+才进入独立的预测检验。精细结构常数
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>α</mi><annotation encoding="application/x-tex">\alpha</annotation></semantics></math>
+在量纲上无障碍，却依赖规范归一、能标与匹配。</p>
+<p>粗粒化宏观质量密度时，热量、化学能和核结合能须通过同一应力能量张量进行能量记账。核质量亏损对应结合能，同一封闭体系的惯性质量随总能变化。只取源体内部压力、忽略边界的支撑应力，会使静态重力预算出现重复计算。天体的引力质量还需要指定边界和几何定义，如
+ADM 质量或适当的近似参数。</p>
+<h1 id="第二编-共同作用量与标准物理">第二编　共同作用量与标准物理</h1>
+<h2 id="第-4-章-从作用量到爱因斯坦与规范场">第 4
+章　从作用量到爱因斯坦与规范场</h2>
+<p>对
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>S</mi><mi>g</mi></msub><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>16</mn><mi>π</mi><mi>G</mi><msup><mo stretchy="false" form="postfix">)</mo><mrow><mi>−</mi><mn>1</mn></mrow></msup><mo>∫</mo><msqrt><mrow><mi>−</mi><mi>g</mi></mrow></msqrt><mo stretchy="false" form="prefix">(</mo><mi>R</mi><mo>−</mo><mn>2</mn><mi mathvariant="normal">Λ</mi><mo stretchy="false" form="postfix">)</mo><msup><mi>d</mi><mn>4</mn></msup><mi>x</mi></mrow><annotation encoding="application/x-tex">S_g=(16\pi G)^{-1}\int\sqrt{-g}(R-2\Lambda)d^4x</annotation></semantics></math>
+变分。<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>δ</mi><mi>R</mi></mrow><annotation encoding="application/x-tex">\delta R</annotation></semantics></math>
+的联络项是边界散度，度规项贡献
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mrow><mi>μ</mi><mi>ν</mi></mrow></msub><mi>δ</mi><msup><mi>g</mi><mrow><mi>μ</mi><mi>ν</mi></mrow></msup></mrow><annotation encoding="application/x-tex">R_{\mu\nu}\delta g^{\mu\nu}</annotation></semantics></math>。测度变分补上
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mi>R</mi><msub><mi>g</mi><mrow><mi>μ</mi><mi>ν</mi></mrow></msub><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">-Rg_{\mu\nu}/2</annotation></semantics></math>
+和
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>+</mi><mi mathvariant="normal">Λ</mi><msub><mi>g</mi><mrow><mi>μ</mi><mi>ν</mi></mrow></msub></mrow><annotation encoding="application/x-tex">+\Lambda g_{\mu\nu}</annotation></semantics></math>，物质变分定义
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>T</mi><mrow><mi>μ</mi><mi>ν</mi></mrow></msub><annotation encoding="application/x-tex">T_{\mu\nu}</annotation></semantics></math>。边界条件给定后得到
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>G</mi><mrow><mi>μ</mi><mi>ν</mi></mrow></msub><mo>+</mo><mi mathvariant="normal">Λ</mi><msub><mi>g</mi><mrow><mi>μ</mi><mi>ν</mi></mrow></msub><mo>=</mo><mn>8</mn><mi>π</mi><mi>G</mi><msub><mi>T</mi><mrow><mi>μ</mi><mi>ν</mi></mrow></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">
+G_{\mu\nu}+\Lambda g_{\mu\nu}=8\pi G T_{\mu\nu}.
+</annotation></semantics></math> 把
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>𝒜</mi><annotation encoding="application/x-tex">\mathcal A</annotation></semantics></math>
+当作逆长度的联络，则
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ℱ</mi><annotation encoding="application/x-tex">\mathcal F</annotation></semantics></math>
+为平方逆长度。作用量系数
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ℏ</mi><mi>/</mi><msubsup><mi>g</mi><mi>i</mi><mn>2</mn></msubsup></mrow><annotation encoding="application/x-tex">\hbar/g_i^2</annotation></semantics></math>
+保持所有项同具作用量单位。利用
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>δ</mi><mi>ℱ</mi><mo>=</mo><mi>D</mi><mi>δ</mi><mi>𝒜</mi></mrow><annotation encoding="application/x-tex">\delta\mathcal F=D\delta\mathcal A</annotation></semantics></math>，分部积分得到规范散度。Higgs
+的动能二次项给出协变波动算子，势能与 Yukawa 项给出源。费米子则由一阶
+Dirac 或 Weyl
+动能给出相应的手征方程。四个相互作用因此可在同一变分体系中演算。</p>
+<p>一阶 Einstein–Cartan 将四标架
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>e</mi><mi>a</mi></msup><annotation encoding="application/x-tex">e^a</annotation></semantics></math>
+和联络
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>ω</mi><mrow><mi>a</mi><mi>b</mi></mrow></msup><annotation encoding="application/x-tex">\omega^{ab}</annotation></semantics></math>
+独立变分。<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mo>=</mo><mi>d</mi><mi>ω</mi><mo>+</mo><mi>ω</mi><mo>∧</mo><mi>ω</mi></mrow><annotation encoding="application/x-tex">R=d\omega+\omega\wedge\omega</annotation></semantics></math>、<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>T</mi><mi>a</mi></msup><mo>=</mo><mi>D</mi><msup><mi>e</mi><mi>a</mi></msup></mrow><annotation encoding="application/x-tex">T^a=De^a</annotation></semantics></math>，引力积分含
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ϵ</mi><mrow><mi>a</mi><mi>b</mi><mi>c</mi><mi>d</mi></mrow></msub><msup><mi>e</mi><mi>a</mi></msup><mo>∧</mo><msup><mi>e</mi><mi>b</mi></msup><mo>∧</mo><msup><mi>R</mi><mrow><mi>c</mi><mi>d</mi></mrow></msup></mrow><annotation encoding="application/x-tex">\epsilon_{abcd}e^a\wedge e^b\wedge R^{cd}</annotation></semantics></math>。由
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>δ</mi><msup><mi>R</mi><mrow><mi>a</mi><mi>b</mi></mrow></msup><mo>=</mo><mi>D</mi><mi>δ</mi><msup><mi>ω</mi><mrow><mi>a</mi><mi>b</mi></mrow></msup></mrow><annotation encoding="application/x-tex">\delta R^{ab}=D\delta\omega^{ab}</annotation></semantics></math>，分部积分把联络方程左边化为
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ϵ</mi><mrow><mi>a</mi><mi>b</mi><mi>c</mi><mi>d</mi></mrow></msub><msup><mi>T</mi><mi>c</mi></msup><mo>∧</mo><msup><mi>e</mi><mi>d</mi></msup></mrow><annotation encoding="application/x-tex">\epsilon_{abcd}T^c\wedge e^d</annotation></semantics></math>
+的线性式，右边是自旋流。对可逆标架且无自旋源，它给出
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>T</mi><mi>a</mi></msup><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">T^a=0</annotation></semantics></math>。有费米子时，消去代数挠率产生局域接触项。若另加挠率动能，传播自由度与稳定性须重判。Einstein–Cartan
+的联络挠率与曲线的 Frenet 挠率定义和量纲对象均不同。</p>
+<h2 id="第-5-章-弱强与电磁扇区">第 5 章　弱、强与电磁扇区</h2>
+<p>将
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo>,</mo><mi>v</mi><mi>/</mi><msqrt><mn>2</mn></msqrt><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">H=(0,v/\sqrt2)</annotation></semantics></math>
+代入双态协变梯度，带电组合
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>W</mi><mo>±</mo></msup><mo>=</mo><mo stretchy="false" form="prefix">(</mo><msup><mi>W</mi><mn>1</mn></msup><mo>∓</mo><mi>i</mi><msup><mi>W</mi><mn>2</mn></msup><mo stretchy="false" form="postfix">)</mo><mi>/</mi><msqrt><mn>2</mn></msqrt></mrow><annotation encoding="application/x-tex">W^\pm=(W^1\mp i W^2)/\sqrt2</annotation></semantics></math>
+获得质量
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ℏ</mi><msub><mi>g</mi><mn>2</mn></msub><mi>v</mi><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">\hbar g_2v/2</annotation></semantics></math>。中性质量项正比于
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>g</mi><mn>2</mn></msub><msup><mi>W</mi><mn>3</mn></msup><mo>−</mo><msub><mi>g</mi><mi>Y</mi></msub><mi>B</mi><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">(g_2W^3-g_YB)^2</annotation></semantics></math>，其正交方向对应无质量光子，且
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>e</mi><mo>=</mo><msub><mi>g</mi><mn>2</mn></msub><msub><mi>g</mi><mi>Y</mi></msub><mi>/</mi><msqrt><mrow><msubsup><mi>g</mi><mn>2</mn><mn>2</mn></msubsup><mo>+</mo><msubsup><mi>g</mi><mi>Y</mi><mn>2</mn></msubsup></mrow></msqrt></mrow><annotation encoding="application/x-tex">e=g_2g_Y/\sqrt{g_2^2+g_Y^2}</annotation></semantics></math>
+是正则化的无量纲电磁耦合。电弱统一是当下最成熟的对照，因为共同规范结构给出可测的跨扇区关系。</p>
+<p>色联络的非交换项产生三胶子和四胶子顶点。高能下，在含
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>n</mi><mi>f</mi></msub><annotation encoding="application/x-tex">n_f</annotation></semantics></math>
+个活跃基本表示 Dirac 夸克的
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mi>U</mi><mo stretchy="false" form="prefix">(</mo><mn>3</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">SU(3)</annotation></semantics></math>
+QCD，一圈
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>μ</mi><mspace width="0.167em"></mspace><mi>d</mi><mi>g</mi><mi>/</mi><mi>d</mi><mi>μ</mi><mo>=</mo><mi>−</mi><mo stretchy="false" form="prefix">(</mo><mn>11</mn><mo>−</mo><mn>2</mn><msub><mi>n</mi><mi>f</mi></msub><mi>/</mi><mn>3</mn><mo stretchy="false" form="postfix">)</mo><msup><mi>g</mi><mn>3</mn></msup><mi>/</mi><mo stretchy="false" form="prefix">(</mo><mn>16</mn><msup><mi>π</mi><mn>2</mn></msup><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\mu\,dg/d\mu=-(11-2n_f/3)g^3/(16\pi^2)</annotation></semantics></math>。积分得
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><msup><mi>g</mi><mn>2</mn></msup><mo stretchy="false" form="prefix">(</mo><mi>μ</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>1</mn><mi>/</mi><msup><mi>g</mi><mn>2</mn></msup><mo stretchy="false" form="prefix">(</mo><msub><mi>μ</mi><mn>0</mn></msub><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mo stretchy="false" form="prefix">(</mo><mn>11</mn><mo>−</mo><mn>2</mn><msub><mi>n</mi><mi>f</mi></msub><mi>/</mi><mn>3</mn><mo stretchy="false" form="postfix">)</mo><mi>log</mi><mo>&#8289;</mo><mo stretchy="false" form="prefix">(</mo><mi>μ</mi><mi>/</mi><msub><mi>μ</mi><mn>0</mn></msub><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mo stretchy="false" form="prefix">(</mo><mn>8</mn><msup><mi>π</mi><mn>2</mn></msup><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">1/g^2(\mu)=1/g^2(\mu_0)+(11-2n_f/3)\log(\mu/\mu_0)/(8\pi^2)</annotation></semantics></math>。阈值改变活跃粒子数，需要匹配。低能下运行耦合变强，微扰失去可靠性，粒子谱和矩阵元转由格点或有效理论处理。观测长程电磁力与短程有效核力，并不意味着规范胶子必须具有类似
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>W</mi><annotation encoding="application/x-tex">W</annotation></semantics></math>
+的质量。</p>
+<h2 id="第-6-章-对称性守恒与电磁曲率">第 6
+章　对称性、守恒与电磁曲率</h2>
+<p>局域规范变换给出相应的 Noether
+恒等式，微分同胚不变性给出壳上的总应力守恒。各成分应力可以交换。对
+Maxwell，有源时
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>∇</mi><mi>μ</mi></msub><msubsup><mi>T</mi><mrow><mi mathvariant="normal">E</mi><mi mathvariant="normal">M</mi></mrow><mrow><mi>μ</mi><mi>ν</mi></mrow></msubsup></mrow><annotation encoding="application/x-tex">\nabla_\mu T_\mathrm{EM}^{\mu\nu}</annotation></semantics></math>
+对应荷电物质取得的反向力密度；无源电磁波则携带独立的应力和能流。若仅考察标量
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mrow><mi>μ</mi><mi>ν</mi></mrow></msub><msup><mi>f</mi><mrow><mi>μ</mi><mi>ν</mi></mrow></msup></mrow><annotation encoding="application/x-tex">f_{\mu\nu}f^{\mu\nu}</annotation></semantics></math>，可能错过真实的引力耦合。</p>
+<p>令
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo>=</mo><mi>d</mi><mi>u</mi><mo>∧</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>E</mi><mn>1</mn></msub><mo stretchy="false" form="prefix">(</mo><mi>u</mi><mo stretchy="false" form="postfix">)</mo><mi>d</mi><mi>x</mi><mo>+</mo><msub><mi>E</mi><mn>2</mn></msub><mo stretchy="false" form="prefix">(</mo><mi>u</mi><mo stretchy="false" form="postfix">)</mo><mi>d</mi><mi>y</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">f=du\wedge(E_1(u)dx+E_2(u)dy)</annotation></semantics></math>，并取横向二次的
+Brinkmann 势
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mo>=</mo><mi>−</mi><mn>4</mn><mi>π</mi><mi>G</mi><mi>ℏ</mi><mo stretchy="false" form="prefix">(</mo><msubsup><mi>E</mi><mn>1</mn><mn>2</mn></msubsup><mo>+</mo><msubsup><mi>E</mi><mn>2</mn><mn>2</mn></msubsup><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">(</mo><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><msup><mi>y</mi><mn>2</mn></msup><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">H=-4\pi G\hbar(E_1^2+E_2^2)(x^2+y^2)</annotation></semantics></math>。在
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><msup><mi>s</mi><mn>2</mn></msup><mo>=</mo><mi>−</mi><mn>2</mn><mi>d</mi><mi>u</mi><mspace width="0.167em"></mspace><mi>d</mi><mi>v</mi><mo>+</mo><mi>d</mi><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mi>d</mi><msup><mi>y</mi><mn>2</mn></msup><mo>+</mo><mi>H</mi><mi>d</mi><msup><mi>u</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">ds^2=-2du\,dv+dx^2+dy^2+Hdu^2</annotation></semantics></math>
+中，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mrow><mi>u</mi><mi>u</mi></mrow></msub><mo>=</mo><mi>−</mi><msub><mi mathvariant="normal">Δ</mi><mo>⟂</mo></msub><mi>H</mi><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">R_{uu}=-\Delta_\perp H/2</annotation></semantics></math>
+与
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>8</mn><mi>π</mi><mi>G</mi><msub><mi>T</mi><mrow><mi>u</mi><mi>u</mi></mrow></msub></mrow><annotation encoding="application/x-tex">8\pi G T_{uu}</annotation></semantics></math>
+相等。任意波形均满足此局部精确解。<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">R=0</annotation></semantics></math>
+与非零潮汐可同时成立。实验若试图验证有限电磁装置的引力，首要计算量是可归因到完整能量账的潮汐或时延，而非只读取电磁场导数。</p>
+<p>对 V162–V163 的扩展，用约定
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mo>=</mo><msub><mi>f</mi><mrow><mi>μ</mi><mi>ν</mi></mrow></msub><msup><mi>f</mi><mrow><mi>μ</mi><mi>ν</mi></mrow></msup><mi>/</mi><mn>4</mn></mrow><annotation encoding="application/x-tex">X=f_{\mu\nu}f^{\mu\nu}/4</annotation></semantics></math>、<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Y</mi><mo>=</mo><msub><mi>f</mi><mrow><mi>μ</mi><mi>ν</mi></mrow></msub><msup><mrow></mrow><mo>⋆</mo></msup><msup><mi>f</mi><mrow><mi>μ</mi><mi>ν</mi></mrow></msup><mi>/</mi><mn>4</mn></mrow><annotation encoding="application/x-tex">Y=f_{\mu\nu}{}^\star f^{\mu\nu}/4</annotation></semantics></math>，在模型
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>S</mi><mrow><mi mathvariant="normal">e</mi><mi mathvariant="normal">m</mi></mrow></msub><mo>=</mo><mi>ℏ</mi><mo>∫</mo><msqrt><mrow><mi>−</mi><mi>g</mi></mrow></msqrt><mi>L</mi><mo stretchy="false" form="prefix">(</mo><mi>X</mi><mo>,</mo><mi>Y</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">S_\mathrm{em}=\hbar\int\sqrt{-g}L(X,Y)</annotation></semantics></math>
+中一般电磁方程变为
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>∇</mi><mi>μ</mi></msub><mo stretchy="false" form="prefix">(</mo><msub><mi>L</mi><mi>X</mi></msub><msup><mi>f</mi><mrow><mi>μ</mi><mi>ν</mi></mrow></msup><mo>+</mo><msub><mi>L</mi><mi>Y</mi></msub><msup><mrow></mrow><mo>⋆</mo></msup><msup><mi>f</mi><mrow><mi>μ</mi><mi>ν</mi></mrow></msup><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\nabla_\mu(L_X f^{\mu\nu}+L_Y{}^\star f^{\mu\nu})=0</annotation></semantics></math>。Maxwell
+为
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mo>=</mo><mi>−</mi><mi>X</mi></mrow><annotation encoding="application/x-tex">L=-X</annotation></semantics></math>。需要分开检验应力、线性化的特征锥、能量条件和强场背景稳定性。静球对称的质量函数
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>m</mi><mo>′</mo></msup><mo stretchy="false" form="prefix">(</mo><mi>r</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>4</mn><mi>π</mi><msup><mi>r</mi><mn>2</mn></msup><mi>ρ</mi></mrow><annotation encoding="application/x-tex">m&#39;(r)=4\pi r^2\rho</annotation></semantics></math>
+是其中一个约束，中心密度、传播和渐近边界另有条件。</p>
+<h1 id="第三编-候选机制与量子一致性">第三编　候选机制与量子一致性</h1>
+<h2 id="第-7-章-为什么共同作用量允许独立耦合">第 7
+章　为什么共同作用量允许独立耦合</h2>
+<p>对内部直和代数，不变型满足
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mo stretchy="false" form="prefix">(</mo><mo stretchy="false" form="prefix">[</mo><mi>X</mi><mo>,</mo><mi>Y</mi><mo stretchy="false" form="postfix">]</mo><mo>,</mo><mi>Z</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>B</mi><mo stretchy="false" form="prefix">(</mo><mi>X</mi><mo>,</mo><mo stretchy="false" form="prefix">[</mo><mi>Y</mi><mo>,</mo><mi>Z</mi><mo stretchy="false" form="postfix">]</mo><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">B([X,Y],Z)=B(X,[Y,Z])</annotation></semantics></math>。如果
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mi>Y</mi><mo>,</mo><mi>Z</mi><mo stretchy="false" form="postfix">]</mo><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">[Y,Z]=0</annotation></semantics></math>
+且
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mo>,</mo><mi>Y</mi></mrow><annotation encoding="application/x-tex">X,Y</annotation></semantics></math>
+所在简单因子由交换子张成，则跨因子的二次型为零。每个简单因子的归一可以独立选取，Abelian
+扇区也有一个独立归一。引力项对这些内部变换不变，因此系数仍独立。共同作用量的物理价值在于规定反作用和守恒，耦合的统一则需要额外动力学。</p>
+<p>在给定
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mi>U</mi><mo stretchy="false" form="prefix">(</mo><mn>5</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">SU(5)</annotation></semantics></math>、<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mi>O</mi><mo stretchy="false" form="prefix">(</mo><mn>10</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">SO(10)</annotation></semantics></math>
+或更大规范群时，单一高能动力学系数可能约束低能的三规范耦合。解开两条跑动曲线交点只用到两种低能读数。要把第三条变成检验，必须冻结超荷归一、重场谱、阈值和匹配口径。在线性化匹配中，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>α</mi><mi>i</mi><mrow><mi>−</mi><mn>1</mn></mrow></msubsup><mo stretchy="false" form="prefix">(</mo><mi>μ</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><msubsup><mi>α</mi><mi>j</mi><mrow><mi>−</mi><mn>1</mn></mrow></msubsup><mo stretchy="false" form="prefix">(</mo><mi>μ</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\alpha_i^{-1}(\mu)-\alpha_j^{-1}(\mu)</annotation></semantics></math>
+只取相对斜率和阈值差。若两项阈值独立调参，就可能吸收两项差，留下零独立跨扇区检验。质子衰变进一步依赖生成算符、重谱、矩阵元与干涉相位。书中的<a
+href="../../04_公共成果/ROOT_综合研究/SOURCES.md">来源导航</a>回链到相应审计。</p>
+<h2 id="第-8-章-手征代数与粒子谱">第 8 章　手征、代数与粒子谱</h2>
+<p>把右手粒子写作左手共轭，多重度
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>6</mn><mo>,</mo><mn>3</mn><mo>,</mo><mn>3</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(6,3,3,2,1)</annotation></semantics></math>
+与超荷
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mi>/</mi><mn>6</mn><mo>,</mo><mi>−</mi><mn>2</mn><mi>/</mi><mn>3</mn><mo>,</mo><mn>1</mn><mi>/</mi><mn>3</mn><mo>,</mo><mi>−</mi><mn>1</mn><mi>/</mi><mn>2</mn><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(1/6,-2/3,1/3,-1/2,1)</annotation></semantics></math>
+给出
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∑</mo><msub><mi>n</mi><mi>i</mi></msub><msub><mi>Y</mi><mi>i</mi></msub><mo>=</mo><mo>∑</mo><msub><mi>n</mi><mi>i</mi></msub><msubsup><mi>Y</mi><mi>i</mi><mn>3</mn></msubsup><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\sum n_iY_i=\sum n_iY_i^3=0</annotation></semantics></math>。混合
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mi>U</mi><mo stretchy="false" form="prefix">(</mo><mn>2</mn><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup><mi>U</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">SU(2)^2U(1)</annotation></semantics></math>
+和
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mi>U</mi><mo stretchy="false" form="prefix">(</mo><mn>3</mn><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup><mi>U</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">SU(3)^2U(1)</annotation></semantics></math>
+也分别消去。四个弱双态通过通常的
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mi>U</mi><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">SU(2)</annotation></semantics></math>
+全局反常门。将一代复制任意整数份仍通过，故反常消去不能选择三代。类似地，群表示分解可以说明一个谱被允许，粒子为何有对应质量与混合还要确定
+Higgs、Yukawa、真空态和重整化条件。</p>
+<p>高维 KK 和磁通的不同谱机制各有约束。带
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>U</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">U(1)</annotation></semantics></math>
+背景磁通的二维内部空间，适当条件下手征指标与
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∫</mo><mi>F</mi><mi>/</mi><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mi>π</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\int F/(2\pi)</annotation></semantics></math>
+相关。选择整数
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>3</mn><annotation encoding="application/x-tex">3</annotation></semantics></math>
+可给净三代，解释
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>3</mn><annotation encoding="application/x-tex">3</annotation></semantics></math>
+则需从系综权重、真空能与稳定性得出最优或唯一状态。五维局域化可用波函数重叠产生指数层级；给每一代单独选局域化参数往往只是反演质量。R9
+的选择定则和简并结果要求检查允许的耦合矩阵以及奇异值，且需要跨扇区留出预测。完整推导见<a
+href="../06_五维局域化与三代质量_严格审计/README.md">五维局域化专著</a>。</p>
+<h2 id="第-9-章-谱作用量重整化与引力量子化">第 9
+章　谱作用量、重整化与引力量子化</h2>
+<p>在定义域、联络、谱函数
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>f</mi><annotation encoding="application/x-tex">f</annotation></semantics></math>
+与边界条件确定后，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">r</mi></mrow><mspace width="0.167em"></mspace><mi>f</mi><mo stretchy="false" form="prefix">(</mo><msup><mi>D</mi><mn>2</mn></msup><mi>/</mi><msup><mi>K</mi><mn>2</mn></msup><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\mathrm{Tr}\,f(D^2/K^2)</annotation></semantics></math>
+的热核展开可以同时包含体积、Ricci
+标量和规范曲率平方。典型四维展开中，按尺度幂次出现
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>K</mi><mn>4</mn></msup><msub><mi>a</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">K^4a_0</annotation></semantics></math>、<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>K</mi><mn>2</mn></msup><msub><mi>a</mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">K^2a_2</annotation></semantics></math>
+和
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>a</mi><mn>4</mn></msub><annotation encoding="application/x-tex">a_4</annotation></semantics></math>，各自乘以相应谱矩。由同一个谱函数产生各项会形成可检验的关系，前提是谱函数、内部几何和尺度已定。如果可以任意改变
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>K</mi><annotation encoding="application/x-tex">K</annotation></semantics></math>
+并相应重参数化
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>f</mi><annotation encoding="application/x-tex">f</annotation></semantics></math>，同一算符的表达式可保持不变。低阶谱矩一般也无法唯一指定函数；R7
+的不等式只在显式的正性或完全单调性前提下成立。</p>
+<p>周期 Laplace 算子的本征值
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mi>π</mi><mi>n</mi><mi>/</mi><mi>L</mi><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">(2\pi n/L)^2</annotation></semantics></math>
+可精确算出。把它与黎曼零点建立物理等价需要给出自伴算符、谱计数和逐项对应。自伴性或少量数值接近不足以建立等价。量子引力方面，GR
+的低能有效场论有可计算的长程修正，紫外完备性仍要由更强的结构提供。弦、圈、渐近安全、因果集、因果动力学三角剖分、非交换几何、全息等路线可按低能极限、手征物质、量子守恒及实测能力对照。外部路线原始入口见<a
+href="../../05_全球研究/02_全球路线/README.md">项目全球索引</a>。</p>
+<h3 id="从-r11-的几何投影到-r18-的带电相位">从 R11 的几何投影到 R18
+的带电相位</h3>
+<p>R11 的纯标架联络满足 Maurer–Cartan 恒等式。把它投影到球面子空间后可有
+Berry 曲率，但单球面拉回二形式的楔平方恒零。R12
+在显式模型中加入辅助连接与诱导动能，并把自由落体与
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>α</mi><annotation encoding="application/x-tex">\alpha</annotation></semantics></math>
+梯度做成联合检验。单圈诱导依赖给定带电谱与截止。R13
+将规范联络放进高维度规，横向分布的非可积性给出 Yang–Mills
+曲率。加通量可改变体积势的驻点，手征零模和全体模量稳定仍是独立条件。R14
+用磁化环面矩阵、Seesaw
+反演及重整化群例子说明，可实现满秩、指定谱或得到无量纲不动点，都还需要独立输入才能匹配自然界的质量与绝对尺度。</p>
+<p>R15 的平直真空 Maxwell 限制来自二阶能量矩
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>I</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">I(t)</annotation></semantics></math>
+满足
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>I</mi><mo>″</mo></msup><mo>=</mo><mn>2</mn><mi>E</mi></mrow><annotation encoding="application/x-tex">I&#39;&#39;=2E</annotation></semantics></math>，给出无源自由场不能永久维持该矩有界的条件结论。R16
+的
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mi>R</mi><mo>+</mo><mi>b</mi><mi>/</mi><mi>R</mi></mrow><annotation encoding="application/x-tex">aR+b/R</annotation></semantics></math>
+孤子试探族可以有尺度极小值，但当拓扑嵌入
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mrow><mi>ℂ</mi><mi>ℙ</mi></mrow><mn>2</mn></msup><annotation encoding="application/x-tex">\mathbb{CP}^2</annotation></semantics></math>
+扩大了可允许变分时，原
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mrow><mi>ℂ</mi><mi>ℙ</mi></mrow><mn>1</mn></msup><annotation encoding="application/x-tex">\mathbb{CP}^1</annotation></semantics></math>
+荷的保护需要重新检查。R17 采用双球面来保留两个 Hopf
+荷，同时给出证伪候选稳定性的构型
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>F</mi><mn>2</mn></msub><mo>=</mo><mi>−</mi><msub><mi>F</mi><mn>1</mn></msub></mrow><annotation encoding="application/x-tex">F_2=-F_1</annotation></semantics></math>。两份拓扑仍在、四阶能却归零，并可把二阶能压到任意小。</p>
+<p>R18 考察常耦合混合的 Schur
+补及源荷定义。单端光滑无源场的无穷远电位移通量为零，Hopf
+荷不能代替电荷。引入带独立相位的局域荷响应后，才得到第 10
+章的电容与临界荷问题。要越过球形近似，仍需解全场、计算扰动及裂变稳定谱，并给出与基本电荷和自旋统计的映射。<a
+href="../../90_历史归档/来源语料_ROOT_R11-R18_20261204/README.md">R11–R18
+原卷与校验</a></p>
+<h2 id="第-10-章-r19-带电模型的可证结论">第 10 章　R19
+带电模型的可证结论</h2>
+<p>球形约化能量
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>W</mi><mi>N</mi></msub><mo>=</mo><mi>a</mi><mi>R</mi><mo>+</mo><mi>b</mi><mi>/</mi><mi>R</mi><mo>+</mo><mi>d</mi><msup><mi>R</mi><mn>3</mn></msup><mo>+</mo><msup><mi>N</mi><mn>2</mn></msup><mi>/</mi><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mi>C</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">W_N=aR+b/R+dR^3+N^2/(2C)</annotation></semantics></math>
+将梯度、尺寸、质量势及固定荷的代价分写，其中
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mo>=</mo><mn>4</mn><mi>π</mi><mi>Z</mi><mo stretchy="false" form="prefix">[</mo><mi>R</mi><mo>−</mo><mi>tanh</mi><mo>&#8289;</mo><mo stretchy="false" form="prefix">(</mo><mi>k</mi><mi>R</mi><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mi>k</mi><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">C=4\pi Z[R-\tanh(kR)/k]</annotation></semantics></math>。从
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>C</mi><mo>′</mo></msup><mo stretchy="false" form="prefix">(</mo><mi>R</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>4</mn><mi>π</mi><mi>Z</mi><msup><mi>tanh</mi><mo>&#8289;</mo><mn>2</mn></msup><mo stretchy="false" form="prefix">(</mo><mi>k</mi><mi>R</mi><mo stretchy="false" form="postfix">)</mo><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">C&#39;(R)=4\pi Z\tanh^2(kR)&gt;0</annotation></semantics></math>
+和
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo stretchy="false" form="prefix">(</mo><msup><mi>C</mi><mo>′</mo></msup><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup><mo>−</mo><mi>C</mi><msup><mi>C</mi><mo>″</mo></msup><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">2(C&#39;)^2-CC&#39;&#39;&gt;0</annotation></semantics></math>
+得到正能量项内部的曲率约束，加上
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>b</mi><mi>/</mi><msup><mi>R</mi><mn>3</mn></msup><mo>+</mo><mn>6</mn><mi>d</mi><mi>R</mi></mrow><annotation encoding="application/x-tex">2b/R^3+6dR</annotation></semantics></math>
+导致严格凸。各固定电荷的正半径极小值唯一。</p>
+<p>频率阈值由
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ω</mi><mo>=</mo><mi>N</mi><mi>/</mi><mi>C</mi><mo>=</mo><mi>μ</mi></mrow><annotation encoding="application/x-tex">\omega=N/C=\mu</annotation></semantics></math>
+给出。消去
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math>
+后，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>F</mi><mi>μ</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>R</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>a</mi><mo>−</mo><mi>b</mi><mi>/</mi><msup><mi>R</mi><mn>2</mn></msup><mo>+</mo><mn>2</mn><mi>π</mi><mi>Z</mi><msup><mi>μ</mi><mn>2</mn></msup><mo stretchy="false" form="prefix">[</mo><mo stretchy="false" form="prefix">(</mo><mi>k</mi><mi>R</mi><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup><mo>−</mo><msup><mi>tanh</mi><mo>&#8289;</mo><mn>2</mn></msup><mo stretchy="false" form="prefix">(</mo><mi>k</mi><mi>R</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">F_\mu(R)=a-b/R^2+2\pi Z\mu^2[(kR)^2-\tanh^2(kR)]</annotation></semantics></math>
+严格上升并有一个根。沿极小值，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mo stretchy="false" form="prefix">(</mo><mi>N</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">R(N)</annotation></semantics></math>
+上升，所以
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>&lt;</mo><msub><mi>N</mi><mi>c</mi></msub></mrow><annotation encoding="application/x-tex">N&lt;N_c</annotation></semantics></math>
+正好落在频率阈值以内。论文进一步通过正系数级数之比证明固定
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>,</mo><mi>b</mi><mo>,</mo><mi>Z</mi><mo>,</mo><mi>ρ</mi></mrow><annotation encoding="application/x-tex">a,b,Z,\rho</annotation></semantics></math>
+时
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>N</mi><mi>c</mi></msub><annotation encoding="application/x-tex">N_c</annotation></semantics></math>
+对
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>μ</mi><annotation encoding="application/x-tex">\mu</annotation></semantics></math>
+严格上升，并趋近
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msqrt><mrow><mn>4</mn><mi>π</mi><mi>Z</mi><mi>b</mi><mi>/</mi><mn>3</mn></mrow></msqrt><annotation encoding="application/x-tex">\sqrt{4\pi Zb/3}</annotation></semantics></math>。例如
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>=</mo><mi>b</mi><mo>=</mo><mi>Z</mi><mo>=</mo><mi>ρ</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">a=b=Z=\rho=1</annotation></semantics></math>、<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>μ</mi><mo>=</mo><mn>0.5</mn></mrow><annotation encoding="application/x-tex">\mu=0.5</annotation></semantics></math>
+时，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>N</mi><mi>c</mi></msub><mo>≈</mo><mn>0.99818868</mn></mrow><annotation encoding="application/x-tex">N_c\approx0.99818868</annotation></semantics></math>；在相同系数下
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>μ</mi><mo>=</mo><mn>10</mn></mrow><annotation encoding="application/x-tex">\mu=10</annotation></semantics></math>
+时
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>N</mi><mi>c</mi></msub><mo>≈</mo><mn>1.87987299</mn></mrow><annotation encoding="application/x-tex">N_c\approx1.87987299</annotation></semantics></math>。这里的参数是约化模型输入。这一结果适合约束带电模型候选；稳定的三维解、全扰动谱、绝对单位和现实粒子谱需要各自的检验。</p>
+<h1 id="第四编-观测复现与边界">第四编　观测、复现与边界</h1>
+<h2 id="第-11-章-近地联合观测">第 11 章　近地联合观测</h2>
+<p>对球对称示范势
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Φ</mi><mo>=</mo><mi>−</mi><mi>G</mi><mi>M</mi><mi>/</mi><mi>r</mi><mo>+</mo><mi>δ</mi><mi mathvariant="normal">Φ</mi></mrow><annotation encoding="application/x-tex">\Phi=-GM/r+\delta\Phi</annotation></semantics></math>，移动到新半径同时改变轨道频率、引力加速度、潮汐和静钟频率。V119
+球对称 Yukawa 候选固定
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ℓ</mi><mo>=</mo><mn>124.6</mn></mrow><annotation encoding="application/x-tex">\ell=124.6</annotation></semantics></math>
+km 及地表比例约
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.0059544</mn><annotation encoding="application/x-tex">0.0059544</annotation></semantics></math>
+时，在 400 km 给出约
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.00221727</mn><annotation encoding="application/x-tex">0.00221727</annotation></semantics></math>
+m/s² 的附加加速度、约
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.0431819</mn><annotation encoding="application/x-tex">0.0431819</annotation></semantics></math>
+rad 的近圆进动和约
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>7.64924</mn><mo>×</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>14</mn></mrow></msup></mrow><annotation encoding="application/x-tex">7.64924\times10^{-14}</annotation></semantics></math>
+的静钟附加相对频移。三种读数是同一模型的相关输出。</p>
+<p>先用
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>=</mo><mi>δ</mi><msup><mi mathvariant="normal">Φ</mi><mo>′</mo></msup></mrow><annotation encoding="application/x-tex">A=\delta\Phi&#39;</annotation></semantics></math>
+推出
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>δ</mi><msubsup><mi mathvariant="normal">Ω</mi><mi>r</mi><mn>2</mn></msubsup><mo>−</mo><mi>δ</mi><msubsup><mi mathvariant="normal">Ω</mi><mi>ϕ</mi><mn>2</mn></msubsup><mo>=</mo><msup><mi>A</mi><mo>′</mo></msup><mo>+</mo><mn>2</mn><mi>A</mi><mi>/</mi><mi>r</mi></mrow><annotation encoding="application/x-tex">\delta\Omega_r^2-\delta\Omega_\phi^2=A&#39;+2A/r</annotation></semantics></math>。在单
+Yukawa 情形，测得
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mo stretchy="false" form="prefix">(</mo><msup><mi>A</mi><mo>′</mo></msup><mo>+</mo><mn>2</mn><mi>A</mi><mi>/</mi><mi>r</mi><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mi>A</mi></mrow><annotation encoding="application/x-tex">- (A&#39;+2A/r)/A</annotation></semantics></math>
+就能反解
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ℓ</mi><annotation encoding="application/x-tex">\ell</annotation></semantics></math>，消去共同振幅。在绝对势约定下，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>log</mi><mo>&#8289;</mo><mo stretchy="false" form="prefix">[</mo><mi>−</mi><mi>r</mi><mi>δ</mi><mi mathvariant="normal">Φ</mi><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">\log[-r\delta\Phi]</annotation></semantics></math>
+随半径是直线，而正幅多作用程会产生由逆程方差给出的凸性。实际观测要统一地球参考框架、时标、海气潮汐和力模型。联合拟合可写成
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><msub><mi>y</mi><mrow><mi mathvariant="normal">b</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">s</mi><mi mathvariant="normal">e</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>η</mi><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mi>s</mi><mo stretchy="false" form="prefix">(</mo><mi>ℓ</mi><mo>,</mo><msub><mi>ϵ</mi><mn>0</mn></msub><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mi>ε</mi></mrow><annotation encoding="application/x-tex">y=y_\mathrm{base}(\eta)+s(\ell,\epsilon_0)+\varepsilon</annotation></semantics></math>，其中
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>η</mi><annotation encoding="application/x-tex">\eta</annotation></semantics></math>
+为测轨与地球物理干扰。在线性近似中，若
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>s</mi><annotation encoding="application/x-tex">s</annotation></semantics></math>
+落进
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>∂</mi><mi>η</mi></msub><msub><mi>y</mi><mrow><mi mathvariant="normal">b</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">s</mi><mi mathvariant="normal">e</mi></mrow></msub></mrow><annotation encoding="application/x-tex">\partial_\eta y_\mathrm{base}</annotation></semantics></math>
+张成的列空间，就会随参数重拟合而消失。比较拟合残差之前，应把候选力实际写入解算器并测定该方向的可辨识度。</p>
+<p>太阳系与紧致天体建立不同基线。太阳系中
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>J</mi><mn>2</mn></msub><annotation encoding="application/x-tex">J_2</annotation></semantics></math>、小行星、时间尺度与初始状态都可影响进动。中子星需使用物态方程、潮汐形变与双星数据。黑洞检验聚焦无量纲自旋、环降频率、传播与吸积环境。宇宙学中背景距离与结构增长分别受膨胀和扰动影响。源响应未知的近地参数不能直接当作跨系统普适参数。实验方案见<a
+href="../../04_公共成果/ROOT_综合研究/OBSERVATIONS.md">联合观测说明</a>。</p>
+<h2 id="第-12-章-如何审计一次物理突破">第 12
+章　如何审计一次物理突破</h2>
+<p>先列可独立改变的输入。固定群、表示、几何、边界、真空、重谱和测量归一。写出方程对应的独立自由度，计算无质量和有质量谱、Hamiltonian
+或等效稳定性条件、手征反常、经典极限和量子定义。把作为校准目标的量单独列出。只有未参与校准的新关系才能作为独立检验。预测的幅度、单位、参考系、误差与置信度须在见到保留数据之前冻结。</p>
+<p>验证链应同时保存解析证明、计算实现和原始观察。本文的计算有符号张量、精确有理反常、70
+位工作精度和正负对照。它们分别检测代数、定义、计算误差和判别力。物理数据的独立性仍需靠不同来源、公开管线与可复现残差。既有审计中的失败结论应连同模型输入归档，后人可以检查前提变化，修订而不误读原结论。</p>
+<p>openuft 的共同作用量、精确电磁解和低能还原提供可复核的基线。ROOT
+的螺旋几何、谱几何、拓扑选择、非线性电动力学、近地引力和带电有限模型提供可进一步淘汰或精化的候选。四力大统一的跨越点仍是一个能前向推出粒子谱、量子规律和跨扇区独立观测的微观动力学。</p>
+<h3 id="相同引力读数下的不同电磁场">相同引力读数下的不同电磁场</h3>
+<p>在无源 Einstein–Maxwell 平面波中，横向场幅可写成
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msqrt><mrow><mi>I</mi><mo stretchy="false" form="prefix">(</mo><mi>u</mi><mo stretchy="false" form="postfix">)</mo></mrow></msqrt><mo stretchy="false" form="prefix">(</mo><mi>cos</mi><mo>&#8289;</mo><mi>θ</mi><mo stretchy="false" form="prefix">(</mo><mi>u</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mi>sin</mi><mo>&#8289;</mo><mi>θ</mi><mo stretchy="false" form="prefix">(</mo><mi>u</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\sqrt{I(u)}(\cos\theta(u),\sin\theta(u))</annotation></semantics></math>。对固定的
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>I</mi><annotation encoding="application/x-tex">I</annotation></semantics></math>
+和同一齐次引力波，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mrow><mi>u</mi><mi>u</mi></mrow></msub><mo>=</mo><mn>8</mn><mi>π</mi><mi>G</mi><mi>ℏ</mi><mi>I</mi></mrow><annotation encoding="application/x-tex">R_{uu}=8\pi G\hbar I</annotation></semantics></math>，完整度规和潮汐都与
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>θ</mi><annotation encoding="application/x-tex">\theta</annotation></semantics></math>
+无关。取固定偏振和沿光程相位旋转的偏振，两者分别作用于带电探针，却给出相同的中性探针轨道。这个对照给仅凭引力曲率重建电磁场的方案设定了一个明确的检验。如果理论要区分两场，必须说明哪项新增数据或哪项动力学自由度携带偏振。计算与证明见<a
+href="../../04_公共成果/ROOT_综合研究/paper.md">论文 §3.1</a>。</p>
+<h3 id="何时只剩一个未知角度">何时只剩一个未知角度</h3>
+<p>论文 §3.2
+将平面波结论推广到四维经典无源电真空。固定度规时，爱因斯坦方程固定电磁应力，应力只能把电磁场确定到一个对偶角。Maxwell
+方程进一步限制这个角。非零型场和传播方向有扭转的零型场，局部只剩一个常数角。无扭转零型场的角度可以随零超曲面标签任意变化。有参考解时，前两类在连通区域内可用一次相位标定固定常数，后一类需要覆盖不同叶面。这个区别为
+ROOT 的度规重建方案规定了测量所需覆盖的范围。</p>
+<h2 id="附录-复现入口与关键关系">附录　复现入口与关键关系</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>关系</th>
+<th>适用范围</th>
+<th>复核方法</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>G</mi><mrow><mi>μ</mi><mi>ν</mi></mrow></msub><mo>+</mo><mi mathvariant="normal">Λ</mi><msub><mi>g</mi><mrow><mi>μ</mi><mi>ν</mi></mrow></msub><mo>=</mo><mn>8</mn><mi>π</mi><mi>G</mi><msub><mi>T</mi><mrow><mi>μ</mi><mi>ν</mi></mrow></msub></mrow><annotation encoding="application/x-tex">G_{\mu\nu}+\Lambda g_{\mu\nu}=8\pi GT_{\mu\nu}</annotation></semantics></math></td>
+<td>GR、无挠低能基准</td>
+<td>变分，Bianchi 恒等式</td>
+</tr>
+<tr>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>D</mi><mi>μ</mi></msub><mo stretchy="false" form="prefix">(</mo><msubsup><mi>g</mi><mi>i</mi><mrow><mi>−</mi><mn>2</mn></mrow></msubsup><msubsup><mi>ℱ</mi><mi>i</mi><mrow><mi>μ</mi><mi>ν</mi></mrow></msubsup><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>−</mi><msubsup><mi>j</mi><mi>i</mi><mi>ν</mi></msubsup></mrow><annotation encoding="application/x-tex">D_\mu (g_i^{-2}\mathcal F_i^{\mu\nu})=-j_i^\nu</annotation></semantics></math></td>
+<td>指定规范和电流符号</td>
+<td>协变分部积分</td>
+</tr>
+<tr>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mrow><mi>u</mi><mi>u</mi></mrow></msub><mo>=</mo><mn>8</mn><mi>π</mi><mi>G</mi><mi>ℏ</mi><mo stretchy="false" form="prefix">(</mo><msubsup><mi>E</mi><mn>1</mn><mn>2</mn></msubsup><mo>+</mo><msubsup><mi>E</mi><mn>2</mn><mn>2</mn></msubsup><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">R_{uu}=8\pi G\hbar(E_1^2+E_2^2)</annotation></semantics></math></td>
+<td>无源 Einstein–Maxwell 平面波</td>
+<td>直接计算 Riemann</td>
+</tr>
+<tr>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>δ</mi><msubsup><mi mathvariant="normal">Ω</mi><mi>r</mi><mn>2</mn></msubsup><mo>−</mo><mi>δ</mi><msubsup><mi mathvariant="normal">Ω</mi><mi>ϕ</mi><mn>2</mn></msubsup><mo>=</mo><msup><mi>A</mi><mo>′</mo></msup><mo>+</mo><mn>2</mn><mi>A</mi><mi>/</mi><mi>r</mi></mrow><annotation encoding="application/x-tex">\delta\Omega_r^2-\delta\Omega_\phi^2=A&#39;+2A/r</annotation></semantics></math></td>
+<td>中心弱场、近圆轨道</td>
+<td>有效势二阶变分</td>
+</tr>
+<tr>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mi>n</mi></msub><msub><mi>P</mi><mrow><mi>n</mi><mo>+</mo><mn>2</mn></mrow></msub><mo>−</mo><msubsup><mi>P</mi><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow><mn>2</mn></msubsup><mo>≥</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">P_nP_{n+2}-P_{n+1}^2\ge0</annotation></semantics></math></td>
+<td>正幅多程归一势</td>
+<td>矩展开和反号对照</td>
+</tr>
+<tr>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>N</mi><mi>c</mi></msub><mo>↗</mo><msqrt><mrow><mn>4</mn><mi>π</mi><mi>Z</mi><mi>b</mi><mi>/</mi><mn>3</mn></mrow></msqrt></mrow><annotation encoding="application/x-tex">N_c\nearrow\sqrt{4\pi Z b/3}</annotation></semantics></math></td>
+<td>R19 约化能量、只变
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>μ</mi><annotation encoding="application/x-tex">\mu</annotation></semantics></math></td>
+<td>级数系数比与数值扫描</td>
+</tr>
+</tbody>
+</table>
+<p>论文与精算 ·
+<a
+href="../../统一场论理论体系与方程_归一正本_2026-11-09.md">归一正本</a>
+· 完整历史归档</p>
+</body>
+</html>
