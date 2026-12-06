@@ -38,6 +38,10 @@
 
 **2026-12-06 全维方法路线普查与可行性裁决（80 号）：**[80 · 全维方法路线普查与可行性裁决](80_全维方法路线普查与可行性裁决_2026-12-06.md) 把规范/大统一、引力几何/挠率、量子引力、对称代数扩展、新物质/暗 sector、观测统计六族共 37 条标准路线纳入台账逐条裁决：FAILED_IN_REPO 8 / EXPERIMENT_EXCLUDED 2 / NOT_PURSUED 17 / OPEN_REQUIRES_NEW 10 / CLOSED_CONSISTENT 0；已否方向不重试，未尝试路线不等于可走通，最短开口仍是 F1/F2 定量模板。仪器 [`验证脚本/80_method_landscape_audit.py`](验证脚本/80_method_landscape_audit.py) → `_results.json` / `_out.txt`，8 项检查全 PASS；不升 L3、不动 claims.csv。
 
+**2026-12-06 ROOT 多重几何封装来稿审计（81 号）：**[81 · ROOT 多重几何封装来稿审计](81_ROOT多重几何封装来稿审计_2026-12-06.md) 审计双方向场 $S^2\times S^2$、矩阵投影联络与光速封装运动学：不变质量 $M=2\varepsilon\sin(\theta/2)$、$V^2+\eta^2=1$、秩 2 二形式自楔为零而交叉楔一般非零，200 组采样数值复算通过；登记缺陷 #068–#077（开放 5 / 永久FAIL 1 / 保留 3 / 缓解 1）。迹零无质量运动不能形成非零质量稳定静态封装（#073）；群嵌入仍为人为选择（#070 永久FAIL）；量子激发与常数本源未闭合。仪器 [`验证脚本/81_root_multigeometry_audit.py`](验证脚本/81_root_multigeometry_audit.py) → `_results.json` / `_out.txt`，机检全 PASS；不升 L3、不动 claims.csv。
+
+**2026-12-06 GW 标量偏振模板尝试与参数门复核（82 号，O1 攻坚）：**[82 · GW 标量偏振模板尝试与参数门复核](82_GW标量偏振模板尝试与参数门复核_2026-12-06.md) 在闵氏背景线性化挠率标量，导出色散 $\omega^2=k^2+m_\tau^2$ 与相位推迟 $\Delta\phi\simeq m_\tau^2L/(2\omega)$ 模板形状；振幅 $A_B/A_+\propto g_\tau S_{\rm source}$ 仍被 $g_\tau,m_\tau$ 自由参数锁住。G1/G2/G3 三闸门全 FAIL，**过门预言 0 项**，O1 维持未闭合。仪器 [`验证脚本/82_gw_scalar_polarization_template.py`](验证脚本/82_gw_scalar_polarization_template.py) → `_results.json` / `_out.txt`，机检全 PASS；不升 L3、不动 claims.csv。
+
 > **本项目最高权限研究团队** 内容整理版 · 2026-09-25 并入 openuft
 
 [项目根目录](../../README.md) · [统一场方程层](../../07_统一场方程/README.md) · [来源语料（原始文献归档）](../../90_历史归档/来源语料_20260611_螺旋几何化统一场论文章/README.md) · [全维评级与诚实边界](01_全维评级与诚实边界.md) · [现象覆盖矩阵](现象覆盖矩阵.csv) · [主张台账](claims.csv)
