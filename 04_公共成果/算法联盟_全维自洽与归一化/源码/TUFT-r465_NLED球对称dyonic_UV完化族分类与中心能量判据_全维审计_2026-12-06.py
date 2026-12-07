@@ -322,13 +322,24 @@ def main():
           "对数族电主导 U 随 v 缓慢发散（U(1e4)/U(10)=%s）" % fmt(log_e_ratio, 8))
     log_e = [D(x) for x in by[("log", "electric_dominant")]["U"]]
     dlog = log_e[-1] - log_e[0]
-    # 精确增量：b^2 ln((1+X_max/b^2)/(1+X_min/b^2))，不能只用 ln(v_max/v_min)
+    # 精确增量：b^2 ln((1+X_max/b^2)/(1+X_min/b^2))，不能只用 ln(v_max/v_min)。
+    # |L|=-b^2 ln(1+X/b^2)，故 U 的增量是 ln 端点之比（差一个符号，取绝对值后一致）。
     a_e, m_e = D(2), D(1)
     x_max = (a_e - m_e) * V_LIST[-1] / (D(2) * b2)
     x_min = (a_e - m_e) * V_LIST[0] / (D(2) * b2)
     target = ((D(1) + x_max) / (D(1) + x_min)).ln()
+    naive = (V_LIST[-1] / V_LIST[0]).ln()          # 旧口径：只用 ln(v_max/v_min)，丢端修正
+    rel_naive = abs(naive - target) / abs(target)
+    key["log_increment"] = {
+        "exact": "b^2 ln((1+X_max/b^2)/(1+X_min/b^2)), X=(a-m)v/2",
+        "measured": fmt(dlog, 18),
+        "exact_value": fmt(target, 18),
+        "naive_ln_ratio": fmt(naive, 18),
+        "naive_relative_deviation": fmt(rel_naive, 6),
+    }
     guard("G4-03", abs(dlog - target) < D("1E-9"),
-          "对数族电主导 U 一级增量与 b^2·ln((1+X_max/b^2)/(1+X_min/b^2)) 对拍：%s vs %s" % (fmt(dlog, 12), fmt(target, 12)))
+          "对数族电主导 U 一级增量与 b^2·ln((1+X_max/b^2)/(1+X_min/b^2)) 对拍：%s vs %s（旧口径 ln(v2/v1)=%s，相对偏差 %s）"
+          % (fmt(dlog, 12), fmt(target, 12), fmt(naive, 12), fmt(rel_naive, 4)))
     guard("G4-04", (D(1) + (D(1) - D(2)) * v_cut / (D(2) * b2)) == 0,
           "对数/有理族磁主导定义域上界满足 1+X/b^2=0 于 v=2b^2/(m-a)=2（Fraction 精确）")
     guard("G4-05", by[("log", "magnetic_dominant")]["U"][-1] == "OUT-OF-DOMAIN"
@@ -348,7 +359,9 @@ def main():
           "四族在等荷构型 U 全部发散（v·L_X ~ v），与 C-02 一致")
 
     add("D-01", "PASS", "对数族：电主导可延伸但 U 对数发散",
-        "L=-b^2 ln(1+X/b^2)，电主导（a>m）时 X->+inf，|L| 对数增长；U 的一级增量精确为 b^2·ln(v2/v1)（机器对拍 1e-9），U(1e4)/U(10)=%s。⇒ 可延伸到 r=0 但能量层不可控。" % fmt(log_e_ratio, 8))
+        "L=-b^2 ln(1+X/b^2)，电主导（a>m）时 X->+inf，|L| 对数增长；U 的一级增量精确为 b^2·ln((1+X_max/b^2)/(1+X_min/b^2))（机器对拍 1e-9，实测 %s）。"
+        "旧口径 b^2·ln(v_max/v_min) 丢掉了 (1+X/b^2) 端点修正，在本组参数下相对偏差 %s ⇒ 对数族的发散率线性于 ln v 仅在 X<<b^2 极限成立。U(1e4)/U(10)=%s。⇒ 可延伸到 r=0 但能量层不可控。"
+        % (fmt(target, 12), fmt(rel_naive, 4), fmt(log_e_ratio, 8)))
     add("D-02", "PASS", "对数族/有理族：磁主导在 v*=2b^2/(m-a) 处终止",
         "磁主导（a<m）时 X->-inf 先触及 X=-b^2 边界，v*=2b^2/(m-a)（机器精确核验），v>v* 后实根 Lagrangian 不存在，本册标 OUT-OF-DOMAIN 而不再计算。")
     add("D-03", "PASS", "指数族：电主导给出有界的 Lagrangian 层指标",
