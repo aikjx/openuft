@@ -1,0 +1,55 @@
+TUFT r480 report · 2026-12-13
+verdict: GEOMETRIC-ALPHA--INPUT-RESTATEMENT--IDENTITY--LORENTZ-VARIANT--NO-GO
+entries: 17  guards: 21/21  all_ok: True
+--- anchors (from archived validation.txt) ---
+  alpha_in     0.0072973525643
+  corr         0.000026626740661
+  cov_pitch    0.007297546869014242
+  ell          1.651445647689541E+26
+  inv_alpha    137.03599917759013
+  q0           0.007297546869014242
+  ratio        0.00729754686901424
+  vz           2187691.262144100
+--- derived (Decimal 60) ---
+  beta                         0.00729735256429999983521933697211288750966510304939025517446473
+  beta_gamma                   0.00729754686901424185031808171566137780907758376423433857339433
+  beta_prime_u_eq_beta         0.00
+  beta_prime_u_eq_half_beta    0.00364877343321369561678114213335331811702362662265471556050981
+  gamma_alpha                  1.00002662674066107066739628736030662852238793316076447001347
+  gamma_minus_1                0.00002662674066107066739628736030662852238793316076447001347
+--- guards ---
+  [OK] G0    Decimal 精度 >=60
+  [OK] G1    beta  lies in (0,0.1)
+  [OK] G2    gamma(alpha)>1
+  [OK] G3    速度合成 u=0 恒等
+  [OK] G4    boost u=beta ⇒ beta_prime=0
+  [OK] G5    beta≈alpha
+  [OK] G6    ratio≈beta*gamma
+  [OK] G7    correction≈gamma-1（按 11 位报价配阈值）
+  [OK] G8    correction 非 alpha^2/2（实测 rel=4e-5，阈值 1e-5）
+  [OK] G9    阳性对照：换输入显著失配
+  [OK] G10   u=beta/2 改变量 >40%
+  [OK] G11   归档清单 26 文件
+  [OK] G12   唯一包 16
+  [OK] G13   归档 sha256 全 OK
+  [OK] G14   主张层可解析包 >=12
+  [OK] G15   可解析包全部含免责自陈
+  [OK] G16   普查正则非恒真
+  [OK] G17   三包 q0/pitch 逐位一致
+  [OK] G18   ROOT 层级定位正确
+  [OK] G19   8 锚点齐全
+  [OK] G20   事实源存在性
+--- verdicts ---
+  1. α 是输入不是输出：beta=v_z/c 与 alpha 逐位相等，轴向速度即注入 alpha（F-01）。
+  2. 几何比值是恒等复读：|tau|/kappa=alpha·gamma(alpha)，是注入值的确定性函数，零判别力（F-02/F-08）。
+  3. 「修正」是纯 SR 运动学：relative ratio correction=gamma(alpha)-1，逐位命中且非 alpha^2/2（F-03/F-04）。
+  4. 非洛伦兹标量：boost u=beta 使 beta'=0（螺旋变圆、tau→0），u=beta/2 使比值变 ~50%（F-05/F-06）。
+  5. 故「几何导出 alpha」= 恒等复读 + 参考系依赖；不预测 alpha/G/hbar，不改变任何上游结论（B-01）。
+--- red lines ---
+  0_of_6                           unchanged
+  0_of_22                          unchanged
+  UFT-3                            0
+  L3                               0
+  validated                        0
+  four_force_correct_eq_with_gravity 0
+  L3_implies_L4                    False
