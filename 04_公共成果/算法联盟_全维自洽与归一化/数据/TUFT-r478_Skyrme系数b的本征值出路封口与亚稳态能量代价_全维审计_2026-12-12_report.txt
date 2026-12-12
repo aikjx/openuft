@@ -1,0 +1,24 @@
+r478 Skyrme 系数 b 的本征值出路封口与亚稳态能量代价
+source_TUFT-r475_ROOT自洽封装尺度平衡_Derrick账与容量上限定量化_全维审计_2026-12-11.json_sha256=8e5fb4a0ab76d450fdeb0949e493e64f33ce2d6c589f6856137479f64a2a765b
+source_TUFT-r476_ROOT封装容量上限的剖面定价_径向w族与可达成性检验_全维审计_2026-12-11.json_sha256=8bf60471b5ea29999e36aecaf35be86d94527d25f16c3efb22fc2ae5631599d8
+source_TUFT-r477_ROOT完整能量泛函下的封装可达成性_Skyrme系数b定价_全维审计_2026-12-11.json_sha256=e0697828a0b96253ef8a192bad2a2820aff21aa38a5dc17821b006900dc4eb61
+source_来料原件_OpenUFT_ROOT质量间隙与电荷封装_2026-12-11.txt_sha256=f23135e7ab5a4e6dc4116b6f45d1346f47cd40a5d96f21c5cec9cc05817f25c6
+entries=17 guards=17/17
+A-01	INFO	靶点：把 r475 D-03 指定的唯一出路「b 本征值」变成可判问题
+S-01	PASS	尺子：E(R,b)=G₁R+(b/4)H₁/R+P₁R³+N²/(2I_g)，G₁/P₁/H₁ 读自 r477 并锁哈希
+S-02	PASS	复现锚：同一 E(R,b) 与 I_g 求解器复现 r477 的 b_c 与 b=0 越界读数
+S-03	PASS	本征值出路被封：无约束变分把 b 推到边界 b=0，而不是内点驻点
+S-04	FAIL	能量基态与定域化条件冲突：b=0 最省能量，却越界 omega>1
+S-05	PASS	阳性对照：只有外加约束势才能让 b 变成内点变量
+S-06	PASS	亚稳态定价：定域化门槛的能量代价 ΔE=9.64030265355266386882607378680660138760397520087159481992958E+0（相对基态 1.05417341640954251387937104853835607633381151073902730218252E+0）
+T-01	PASS	半径：R*(b) 仍可算（b=0 → 0.214264，b=b_c → 0.288877）
+T-02	PASS	质量：E*(b) 可算，且现在给出亚稳态代价
+T-03	PASS	电荷上限：仍是 b≥b_c(N) 的条件集，本册不改
+T-04	UNVERIFIABLE	自旋：不可判
+T-05	UNVERIFIABLE	磁矩：不可判
+T-06	UNVERIFIABLE	引力场：不可判
+T-07	UNVERIFIABLE	扰动谱：不可判
+U-01	FAIL	承重总判：b 的本征值出路被封，b 只能是外部约束或输入
+U-02	PASS	反越界：不否证 ROOT，不代选 b，不把 ΔE 当作观测预言
+U-03	PASS	红线七项逐项保持
+VERDICT=B-EIGENVALUE-ROUTE-CLOSED--ESTAR-STRICTLY-INCREASING--VARIATION-PICKS-B-ZERO--B-ZERO-VIOLATES-OMEGA--LOCALIZATION-IS-CONSTRAINED-METASTABLE--DELT-E-PRICED-9.6403--PLUS-ONE-EXTERNAL-CONDITION--R410-ROUTE-C-PARALLEL--STILL-NO-A-I-MAGNETIC-OR-FIELD-KINETIC--0OF6-UNCHANGED
