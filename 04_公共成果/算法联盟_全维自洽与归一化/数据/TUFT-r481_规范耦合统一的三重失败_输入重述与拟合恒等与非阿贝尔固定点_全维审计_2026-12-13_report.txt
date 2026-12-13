@@ -1,0 +1,61 @@
+TUFT r481 report · 2026-12-13
+verdict: GAUGE-COUPLING-UNIFICATION--INPUT-RESTATEMENT--FIT-IDENTITY--NONABELIAN-FP-FAIL--NO-GO
+entries: 15  guards: 20/20  all_ok: True
+--- anchors (from archived validation.txt / results.txt) ---
+  J12        25.450913893103
+  J13        28.610945249396
+  J23        34.601265559586
+  T2         72572444.61853066
+  T3         10954395.901126796
+  adj        [Decimal('37.9237917096156'), Decimal('37.9237917096156'), Decimal('37.9237917096156')]
+  ag_U       6.708832159377012E-7
+  ag_e       1.751809763048291E-45
+  cross12    10306880687312.092
+  cross13    242946937740005.53
+  cross23    9.706764312723304E+16
+--- derived (Decimal 60) ---
+  T_mod                    ['72572444.61852922646', '10954395.90112639031']
+  a                        ['59.01924060', '29.5845990', '8.47457627118644067796610169491525423728813559322033898305085']
+  adjusted_decimal         ['37.92379170961558783', '37.92379170961558783', '37.92379170961558783']
+  astar                    ['0.204331229501775169', '-0.26455517082861416', '-0.11967972013675402']
+  dual_ratio               39304.4135331558710938346368504844955651661718626832483377209
+  gauge_alpha_GUT          0.0263686713516689156308938479603445642686754554613304737264979
+  grav_alpha_G_U           6.708832159377012E-7
+  r_at_U                   ['37.92379170961558783', '45.87783188281722890', '44.49119632794031510']
+  s                        ['25.450913893103', '28.610945249291', '34.601265559280']
+  spread                   0E-58
+--- guards ---
+  [OK] G0    Decimal 精度 >=60
+  [OK] G1    锚点 >=11 个
+  [OK] G2    s12<s13<s23 严格递增
+  [OK] G3    a 与 X 逐位一致
+  [OK] G4    拟合adjusted spread<1e-40（恒等）
+  [OK] G5    Decimal T2/T3 命中报告锚点
+  [OK] G6    a* 符号=sign(b)
+  [OK] G7    非阿贝尔 a*<0
+  [OK] G8    alpha_G 双义比>1e3
+  [OK] G9    阳性对照：换输入显著失配
+  [OK] G10   阳性对照：扰动 d_i spread 显著
+  [OK] G11   X 截断差在 1e-12~1e-7 口径带
+  [OK] G12   归档清单 26 文件
+  [OK] G13   归档 sha256 全 OK
+  [OK] G14   alpha_G 两锚点正
+  [OK] G15   报告 adjusted 三值逐位相等
+  [OK] G16   fixedpoint J 三值递增
+  [OK] G17   ROOT 层级定位正确
+  [OK] G18   事实源存在性
+  [OK] G19   阳性对照：共同平移不改交叉（只依赖差）
+--- verdicts ---
+  1. a 向量是输入重述：chiral 由 (MZ,ainv,s2,alphas) 算 a，与 fixedpoint 硬编码 X 逐位一致，两包非独立证据（F-01）。
+  2. 一圈 SM 无三耦合公共交点：s12<s13<s23 严格递增，是输入的确定性函数，零判别力（F-02/G02）。
+  3. 「拟合阈值」是零自由度代数恒等：T_i 由 r_i−r0 反解，adjusted_i≡r0，spread 精确 0（两参数解两条件）（F-03/G03）。
+  4. 固定点机制对非阿贝尔失效：a*=2πcu*/b 符号=sign(b)，b<0 ⇒ a*<0 无物理意义，只有 U(1) 有正固定点（F-04）。
+  5. alpha_G 同名双义：gauge 1/adj0≈0.0264 与 grav (U/MP)²≈6.7e-7 相差 ~3.9e4；X 截断另致两包 s13/s23 差 ~1e-10（F-05/C-01）。
+--- red lines ---
+  0_of_6                           unchanged
+  0_of_22                          unchanged
+  UFT-3                            0
+  L3                               0
+  validated                        0
+  four_force_correct_eq_with_gravity 0
+  L3_implies_L4                    False

@@ -1,0 +1,76 @@
+TUFT r482 report · 2026-12-13
+verdict: GRAVIGUT-ALGEBRA-PASS--DYNAMICS-58-GHOSTS--MM-COEFF-IS-LAMBDA-RELAMBELING--DYNAMIC-PHASE-SELF-ADMITS-ALPHA--NO-GO
+entries: 19  guards: 28/28  all_ok: True
+--- anchors (from archived ZIP) ---
+  dyn_validation   9/9 passed; 1000 seeded null-stream trials; SymPy 1.14.0
+  ell              1.651445647689541E+26
+  gravi_validation All assertions passed.
+  lambda_lp2       2.8735082475275004E-122
+  mm_coef          5.192529350734844E+119
+--- derived (Decimal 60 / Fraction) ---
+  alpha_ab             137.032350452732444546363616852730835324245007392858183517439
+  alpha_back_rel       2.74071998355180252805645574144457127774957655405878057473863E-60
+  coef_c1              5.19252935073484356553517935156753156615482610341752093831421E+119
+  coef_si              1.92715585329538511609373582408637693416623693013474751629858E+94
+  dim                  91
+  elastic_lambda       0.5
+  elastic_lp           0.250000000000000000
+  ell                  165144564768954090841229062.348265110865167409098727972671212
+  ghosts               58
+  helix_max_diff       4E-60
+  kasner               {'K': '-1', 'Ksq': '1', 'kretschmann': '64/27'}
+  killing_over_trace   2.0000000000
+  lp_rel               1.48049348962167571342370762084172821323096078259213366702655E-8
+  mw_real              64
+  null_trace_rel       -5.34607303651825912956478239119559779889944972486243121560780E-18
+  nullity_so13         2
+  nullity_so3          1
+  one_gen_real         64
+  photon_sphere        {'r': '3', 'V2': '-0.02469135802'}
+  ratio_over_c3        1.00000002960987001161961154969083375412843970987866386706671
+  sig                  [33, 58]
+  three_gen_real       192
+--- guards ---
+  [OK] G01   事实源两个 ZIP 可打开且成员可读
+  [OK] G02   GraviGUT validation.txt 含 3 个数值锚点
+  [OK] G03   动态相位 validation.txt 为 9/9
+  [OK] G04   ell 复算与锚点相对差 < 1e-15
+  [OK] G05   MM 系数 c=1 复算与锚点相对差 < 1e-15
+  [OK] G06   符号差计数 = (33,58)
+  [OK] G07   阳性对照：注入 (4,10) 后阴性数变 51 ≠ 58
+  [OK] G08   so(3)（绝对单）不变形式零空间维数 = 1
+  [OK] G09   子代数陷阱：so(1,3) 零空间维数 = 2（非绝对单，迹+ε）
+  [OK] G10   阳性对照：dim 2 阿贝尔代数零空间维数 = 3（非单必不唯一）
+  [OK] G10b  Killing 与迹形式成比例（so(1,3) 上比例常数唯一）
+  [OK] G11   MM 系数 = 3/(64πΛlp²) 恒等式 rel < 1e-40
+  [OK] G12   阳性对照：Λ→2Λ 使系数 ×1/2（120 位内精确）
+  [OK] G13   阳性对照：lp→2lp 使系数 ×1/4（120 位内精确）
+  [OK] G14   Killing/迹 比例常数 > 0（非负定判据方向正确）
+  [OK] G15   Kasner Kretschmann = 64/27 且平直对照 = 0
+  [OK] G16   Kasner t 标度指数 (−1,−2,−4)
+  [OK] G17   光子球 V″ 数值与解析相对差 < 1e-8
+  [OK] G18   阳性对照：纯 1/r² 势在 r=3M 无驻点（斜率非零）
+  [OK] G19   零流迹相对差 < 1e-12 且阳性对照 > 1e-3
+  [OK] G20   螺旋恒等 3 组 abs diff < 1e-40 且错误 ω 对照 > 1e-3
+  [OK] G21   α 反解回代相对差 < 1e-40
+  [OK] G22   6 条自认锚点全部命中，且改写后必失配
+  [OK] G23   费米子维数：MW 实维 = 单代实维，三族 = 3×
+  [OK] G24   B 随 ω 线性（调参口径）
+  [OK] G25   口径比恒等式：C_c1/C_SI = c³·(lp_from_G/lp)²
+  [OK] G26   链式自嵌套：history/ 恰 10 个旧包，8 个与 202612c 逐字节相同
+  [OK] G27   阳性对照：改动 1 字节后 sha256 不再命中（链式判据非恒真）
+--- verdicts ---
+  1. 代数层通过、动力学层不可行：91=6+45+40 与 (33,58) 复算无误，但 58 个负方向使平凡 YM 动能必有 58 个幽灵；不变形式唯一性在整体代数上成立（复化 so(14,C) 单），而洛伦兹子代数 so(1,3) 非绝对单、零空间为 2（迹+ε）——子代数陷阱已机检并排除；正定替代与不变性互斥（迹形式有 33 个正方向 ⇒ 非紧）。
+  2. MM 系数是 (Λ, lp) 的重述：C/ħ=3/(64πΛlp²)，对两输入的弹性精确 (−1,−2)；5.192529e119 是 c=1 口径，SI 口径 1.927156e94，差 c³。
+  3. 费米子只够一代（64 real = 2×16 complex），三族需 3 倍；投影作用量两项独立不变 ⇒ G 与 g_U 独立、参数未减。
+  4. 动态相位包 9/9 是 GR/运动学恒等式；螺旋比恒等于注入速度 |v_z|/c；B=−Eω/(nħ) 是 1 个调参；其正文自认「等同于 α 是假设」⇒ 与 r480 独立互印。
+  5. Kasner、光子球、零流迹三条为真——本册是定点否证「统一嵌入 + α 几何导出」，不是对螺旋几何或 GR 归约的整体否定。
+  6. 202612c 的「16 唯一包」是链式快照而非 16 条独立证据：新包 history/ 内嵌 8 个与归档逐字节相同的旧包（含 alpha×3、chiral、fixedpoint），按独立性计只有 1 条研究线——去重 ≠ 独立。
+--- red lines ---
+  0_of_6                           unchanged
+  0_of_22                          unchanged
+  UFT-3                            0
+  L3                               0
+  validated                        0
+  four_force_correct_eq_with_gravity 0
+  L3_implies_L4                    False
