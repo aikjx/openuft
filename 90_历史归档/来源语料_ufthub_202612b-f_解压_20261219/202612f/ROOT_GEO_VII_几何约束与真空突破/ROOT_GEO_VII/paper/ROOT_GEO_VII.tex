@@ -1,0 +1,72 @@
+\documentclass[UTF8,11pt,a4paper,fontset=fandol]{ctexart}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,xcolor,hyperref}
+\hypersetup{colorlinks=true,urlcolor=blue!60!black,linkcolor=blue!50!black,citecolor=blue!50!black}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\dd}{\mathrm d}
+\title{\textbf{ROOT-GEO VII：统一联络的辅助约束、\\嵌入真空的秩障碍及低能动力学}\\[4pt]\large Auxiliary constraints and vacuum obstructions in geometric gauge--gravity unification}
+\author{ROOT / OpenUFT 研究计划\\\small 可复现研究草稿，未同行评议}
+\date{2026年12月15日}
+\begin{document}\maketitle
+\begin{abstract}
+本文继续考察四维时空与十维正定内部空间的统一联络。第一，利用未投影曲率的标架线性收缩与投影内部曲率平方，构造一个局部协变的候选作用量。其全部160个混合联络分量为非退化的辅助变量；无源时严格消失，有线性源时可以精确消去，产生确定的接触项。该方案避免了给这些变量指定不健康传播动能，但不产生新的独立高自旋粒子。第二，考察独立的平直14维环境空间嵌入方案，证明若十个第二基本形式张成全部对称二阶时空张量，则法向丛曲率的矩阵秩必为6，不能同时为零；给出内禀曲率为零而法向曲率非零的显式点态例子。对于仿射平面真空，法向规范曲率和度规扰动均从二阶开始，Einstein--Hilbert 项的二次阶为边界项，故该简单嵌入模型缺少通常的自由传播极限。第三，说明同一几何对称性不足以固定引力与规范耦合的相对系数。20项符号及数值检查通过，包括300组随机法向正交基测试。本文不宣称完整非线性量子一致性、真实粒子谱或物理大统一已经解决。
+\end{abstract}
+\noindent\textbf{关键词：} 统一联络；辅助场；嵌入几何；曲率秩；真空；可复现计算
+\section{研究对象与范围}
+前版 VI 在平直零背景下给混合联络指定了 Fierz--Pauli 型对称张量与有质量二形式的自由作用量，尚不能外推到带荷、非线性背景。本文改用两个互不等同的研究分支：（A）在四维底空间上的独立联络与标架；（B）在平直14维环境空间中的真实局部嵌入。14维纤维不等于14维宏观空间。分别推导两种路线的可行性与反例，不将二者混用。相关研究包括 Clifford 作用量\cite{clifford}、更高维局部规范群\cite{stefas}、预几何不变量\cite{pregeo}以及自由嵌入的弱场分析\cite{embedding,free}。定向文献检索并非穷尽性综述。
+
+令 $x^0=ct$，$c=299792458\ \mathrm{m/s}$，度规签名 $(-+++)$。$\hbar$ 与 $G$ 保持独立。所有联络分量为逆长度，曲率为逆长度平方。使用无量纲规范耦合 $g_{10}$。
+\section{协变投影与混合联络}
+取满秩标架 $e$，$g=e^T\eta e$，$\eta=\operatorname{diag}(-1,1,\dots,1)$，定义
+\begin{equation} P=1-eg^{-1}e^T\eta,\quad \widehat{\mathbb A}=\mathbb A+[P,DP],\quad C=-[P,DP].\end{equation}
+于是 $P^2=P$，$\widehat DP=0$，$C$ 仅有混合块。曲率分解为
+\begin{equation}\mathbb F=\widehat{\mathbb F}+\widehat DC+C\wedge C,\quad F^P=P\widehat{\mathbb F}P.\end{equation}
+内部迹型取 $\langle X,Y\rangle=-\tr(XY)$，在适配正交法向基中为正定。它不等同于完整非紧群的迹型。适配基下写作
+\begin{equation}\mathbb A_\mu=\begin{pmatrix}\omega_\mu&C_\mu\\-C_\mu^T\eta_4&a_\mu\end{pmatrix}.\end{equation}
+\section{路线 A：从曲率得到辅助约束}
+用标架收缩未投影的曲率 $\mathcal R=e_A{}^\mu e_B{}^\nu\mathbb F_{\mu\nu}^{AB}$。其中 $e_A{}^\mu=g^{\mu\nu}\eta_{AB}e^B{}_\nu$，$\mathbb F^{AB}$ 的第二指标用环境度规升起。在适配基中令 $T^I_\mu{}^\nu=C_\mu^{aI}e_a{}^\nu$。混合导数项处于非对角块，不能贡献上述收缩，故
+\begin{equation}\boxed{\mathcal R=\widehat R+\sum_{I=1}^{10}\big[\tr((T^I)^2)-(\tr T^I)^2\big] .}\label{mix}\end{equation}
+$\widehat R$ 是切向独立联络曲率的标架收缩。考虑候选母作用量
+\begin{equation}\boxed{S=\frac1c\int\dd^4x\sqrt{-g}\left[\frac{c^4}{16\pi G}(\mathcal R-2\Lambda)-\frac{\hbar c}{4g_{10}^2}\langle F^P_{\mu\nu},F_P^{\mu\nu}\rangle+\mathcal L_m\right].}\label{action}\end{equation}
+这里 $\mathcal L_m$ 预设只依赖标架、保持分解的联络和独立物质场，不依赖 $C$。作用量在标架、联络及物质适当协变变换下不变；$G,g_{10}$ 仍是输入。$\widehat{\mathbb A}$ 与 $C$ 在给定标架时可独立变分。式\eqref{mix} 对每个 $T$ 只含代数二次项 $q=\tr(T^2)-(\tr T)^2$。
+
+\textbf{命题 1（代数消去）。} 固定非退化标架及其他场，无源驻点唯一为 $C=0$。证明：$\delta q=2\tr[(T-\tr(T)1)\delta T]$，迹配对非退化，故 $T=\tr(T)1$。取迹得 $3\tr T=0$，从而 $T=0$。每个16维块 Hessian 的特征值（按普通矩阵元素坐标）为 $-6$ 一重、$-2$ 六重、$2$ 九重，秩16；十块合计秩160。这是非退化的代数约束，不是正定能量证明。没有 $\partial C$ 项，因而没有该扇区的独立经典传播极点。
+
+若增加具有适当变换性质和逆长度量纲的代数源 $J$，将归一化混合项写成 $q+2\tr(JT)$，则
+\begin{align}T&=\frac{\tr J}{3}1-J,\\(q+2\tr(JT))_{\rm on\ shell}&=\frac{(\tr J)^2}{3}-\tr(J^2).\end{align}
+这是一项精确接触作用，而非独立传播场。源的物理来源、相应 Hamilton 约束及量子积分仍需另行研究。无源消去 $C$ 后，式\eqref{action} 回到一阶引力和紧致规范场的低能结构；无自旋源时切向联络方程给出无挠联络。此构造不证明所有可能物质耦合皆健康，也不固定物理群为何选择 $\mathrm{Spin}(10)$。
+\section{路线 B：纯嵌入几何的曲率秩障碍}
+设 $Y:M^4\to\mathbb R^{1,13}$ 为局部光滑非退化等距嵌入，环境联络平直。令 $B^I_{\mu\nu}$ 为十个对称第二基本形式，$S_I=g^{-1}B^I$ 为形状算符。按选定曲率号约定，Gauss 和 Ricci 方程给出
+\begin{align}R_{\mu\nu\rho\sigma}&=\sum_I(B^I_{\mu\rho}B^I_{\nu\sigma}-B^I_{\mu\sigma}B^I_{\nu\rho}),\\F^\perp_{\mu\nu,IJ}&=(g[S_I,S_J])_{\mu\nu}.\end{align}
+整体号的不同约定不影响下述秩。定义 $F$ 为 $45\times6$ 矩阵，行是法向指标对，列是时空反对称指标对。
+
+\textbf{命题 2（满秩嵌入障碍）。} 若 $\{B^I\}$ 张成 $\operatorname{Sym}^2(T^*M)$，则 $\rank F=6$，特别地 $F^\perp\ne0$。
+
+证明：在点上取 $g=\eta_4$ 的正交基，所有 $g$ 自伴算符均由 $S_I$ 张成。选 $D=\operatorname{diag}(1,2,3,4)$，令 $M_{ij}=g^{-1}(E_{ij}+E_{ji})$，$i<j$。$D,M_{ij}$ 都是 $g$ 自伴，且 $g[D,M_{ij}]$ 仅在第 $ij,ji$ 分量非零，大小为 $|i-j|$。六组对易子张成所有反对称双线性形式。由对易子的双线性，它们也由 $g[S_I,S_J]$ 张成。因而 $\rank F=6$。证毕。
+
+该结论是对完整法向曲率的局部结论；不排除非平直环境曲率抵消、较大法向空间中的子群投影、非零曲率真空或量子涌现路线。不能把它表述为所有几何统一理论的不可能性定理。
+\subsection{显式反例：内禀平直不等于法向平直}
+在原点令 $B^I=v_Iv_I^T$，十个 $v_I$ 依次取四个坐标基向量及六个两两和向量。它们张成全部对称矩阵，每个 $B^I$ 的二阶小行列式为零，故 Gauss 曲率在原点为零。然而法向曲率秩为6。该点态数据由局部图嵌入 $Y(x)=(x,\frac12(v_1^Tx)^2,\ldots,\frac12(v_{10}^Tx)^2)$ 实现；不主张全域内禀平直。取长度单位固定的数值表示，精确计算得到 $\|F\|_\mathrm{F}=\sqrt{48}$，该坐标范数不是洛伦兹不变量。
+\subsection{仿射真空为何无法直接产生自由规范场}
+对平直仿射嵌入作法向图扰动 $Y=(x,\epsilon f^I(x))$，则
+\begin{equation}g_{\mu\nu}=\eta_{\mu\nu}+\epsilon^2\sum_I\partial_\mu f^I\partial_\nu f^I,\quad B^I=\epsilon\partial^2 f^I+O(\epsilon^3).\end{equation}
+因此 $R,F^\perp=O(\epsilon^2)$，法向曲率平方作用量为 $O(\epsilon^4)$。对单个 $f$，领先阶 Einstein--Hilbert 被积标量满足
+\begin{equation}(\Box f)^2-(\partial_\mu\partial_\nu f)(\partial^\mu\partial^\nu f)=\partial_\mu\left[(\partial^\mu f)\Box f-(\partial_\nu f)\partial^\mu\partial^\nu f\right].\end{equation}
+在紧支撑扰动下积分为零。故仅由零宇宙常数的诱导 Einstein--Hilbert 与法向曲率平方组成的模型，在该真空附近没有通常的非退化二次法向动力学。这不适用于另加体积张力、独立联络或其他动力学的模型；也不是所有非仿射嵌入的否定。
+\section{基本常数：相同对称性为何不能保证相同耦合}
+式\eqref{action} 的两个不变量在常数标架缩放 $e\mapsto\lambda e$、联络固定时具有不同权重：引力密度缩放为 $\lambda^2$，规范曲率平方密度不变。因此它们是独立不变量，单凭几何协变性不能决定其相对系数。由 $[c]=LT^{-1},[\hbar]=ML^2T^{-1},[G]=M^{-1}L^3T^{-2}$，设 $G\propto c^a\hbar^b$，质量与长度要求 $b=-1,a=5$，时间则为 $T^{-4}$，矛盾。引入独立长度 $L_*$ 可构造 $G=\xi c^3L_*^2/\hbar$。若 $L_*$ 由观测 $G$ 倒推，则没有预测意义。
+
+\section{计算结果与复现}
+\begin{center}\begin{tabular}{lr}\toprule 指标 & 实际结果\\\midrule 符号及数值检查 &20/20\\混合代数 Hessian 总秩 &160\\显式第二基本形式秩 &10\\内禀曲率矩阵秩 &0\\法向曲率矩阵秩 &6\\随机法向正交基测试 &300/300\\显式法向曲率坐标范数 &6.92820323\\\bottomrule\end{tabular}\end{center}
+采用 Python、SymPy 精确算术和 NumPy 浮点矩阵计算，随机种子20261215。计算还检查了不同振幅下法向曲率的二次标度、接触项精确消去、曲率缩并和边界恒等式。原始矩阵、标度表、JSON 日志与脚本同包提供。随机测试不是一般性证明，命题1和2由独立解析推导成立。历史 VI 归档仅验证 CRC，并未重跑。
+\section{结论与下一步}
+本轮发现两种截然不同的局部几何约束。独立联络路线可通过辅助场而非带荷高自旋传播解决特定混合扇区的经典极点问题；纯嵌入路线在满秩且全法向平直真空下存在精确秩障碍，而最简单仿射真空缺乏自由二次动力学。这些结论缩小了搜索范围，而非完成了大统一。下一步需构造非平直环境或独立曲率的混合动力学，对完整物质作用量执行约束分析，推导规范群、手征谱、阈值和无参数观测预言。尚无全三维宇宙模拟、实验拟合、量子引力证明或独立基本常数预测。
+\begin{thebibliography}{9}
+\bibitem{clifford} P. D. Alvarez, F. Izaurieta, C. Quinzacara, A Geometric Action Principle for Unification of Yang--Mills Fields, Gravity and Matter Fermions, arXiv:2601.19734 (2026), \url{https://arxiv.org/abs/2601.19734}.
+\bibitem{stefas} S. Stefas, G. Zoupanos, Unification of Einstein Gravity with Internal Interactions, arXiv:2609.29590 (2026), \url{https://arxiv.org/abs/2609.29590}.
+\bibitem{pregeo} Emergence of gravity's dynamical and topological sectors from pregeometry, Phys. Rev. D 114, 044056 (2026), \url{https://doi.org/10.1103/fytf-m83r}.
+\bibitem{embedding} Weak Field Limit for Embedding Gravity, Universe 8, 635 (2022), \url{https://doi.org/10.3390/universe8120635}.
+\bibitem{free} Nontrivial Isometric Embeddings for Flat Spaces, Universe 7, 477 (2021), \url{https://doi.org/10.3390/universe7120477}.
+\end{thebibliography}
+\end{document}

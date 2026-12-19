@@ -1,0 +1,12 @@
+# 参考文献及来源（检索于本轮）
+- PDG 2026, Standard Model & Related Topics: https://pdg.lbl.gov/2026/reviews/standard_model_and_related.html ; 粒子性质 https://pdg.lbl.gov/2026/listings/particle_properties.html
+- NIST CODATA 2022: https://pml.nist.gov/cuu/Constants/ ; https://www.nist.gov/programs-projects/fundamental-constants-nature
+- BIPM 2018 CGPM resolution 1 (effective 2019): https://www.bipm.org/en/committees/cg/cgpm/26-2018/resolution-1
+- Cremades, Ibáñez, Marchesano, Computing Yukawa Couplings from Magnetized Extra Dimensions, 2004: https://arxiv.org/abs/hep-th/0404229 (历史研究已采用，供优先权比较)
+- Casas & Ibarra, Oscillating neutrinos and μ→eγ, 2001: https://doi.org/10.48550/arXiv.hep-ph/0103065
+- Generalized Casas-Ibarra parametrization, 2026: https://doi.org/10.1103/d38p-m3sj
+- Eichhorn & Schiffer, Asymptotic safety of gravity with matter: https://arxiv.org/abs/2212.07456
+- Asymptotically safe quantum gravity and its phenomenology, review preprint 2026: https://arxiv.org/abs/2606.21522
+- Wetterich, Fermi scale from quantum gravity scaling solution, 2026: https://doi.org/10.1103/3d3b-txny (proposal, not established prediction)
+- Donoghue, General relativity as an effective field theory: https://doi.org/10.1103/PhysRevD.50.3874 ; Quantum General Relativity and Effective Field Theory https://arxiv.org/abs/2211.09902
+- 历史 ROOT R13 ZIP（包含 R12 等嵌套档案）及 R9 参考张量。示例低能参数仅为近似输入，非完整 PDG 全球拟合。

@@ -1,0 +1,169 @@
+\documentclass[UTF8,11pt,a4paper,fontset=fandol]{ctexart}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,bm,booktabs,graphicx,hyperref,xcolor}
+\hypersetup{colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\Pp}{P_\perp}
+\title{\textbf{ROOT-GEO VI：几何统一的混合联络谱、\\因果约束与规范耦合逆向匹配}\\[5pt]\large Mixed-connection spectra and inverse threshold matching in a geometric unification program}
+\author{ROOT / OpenUFT 研究计划\\\small 研究草稿；作者署名与投稿资格由研究者核定}
+\date{2026年12月15日 \quad 版本 VI.1}
+\begin{document}
+\maketitle
+\begin{abstract}
+我们研究一种以四维时空标架及十维正定内部子空间为基础的几何统一候选框架。针对前版直接使用非紧联络曲率平方的负动能问题，将混合联络改写为在分解后的洛伦兹与内部规范变换下协变的张量，考察平直、零背景的二次有效动力学。每个内部方向可分解为 Fierz--Pauli 对称张量和有质量反对称二形式，分别具有五个和三个传播极化。通过显式散度、迹约束和动量空间行列式检验，识别质量项偏离特殊调谐时的额外标量极点。其次，给出单圈规范耦合阈值的二维逆问题，在十四种指定表示和一百二十一个匹配尺度中执行 11011 次组合检查，得到 446 个满足预设质量区间及弱耦合条件的匹配点；这不是粒子质量预测。完整简并 SU(5) 多重态不能修复相对耦合差。本稿所有维度量均可恢复 SI，明确保留光速、普朗克常数与引力常数。32 项可重复程序检查通过，但非线性带荷高自旋一致性、几何真空选择、手征三代及量子引力尚未证明。本稿不主张已完成物理大统一或数学首创。
+\end{abstract}
+\noindent\textbf{关键词：} 几何统一；混合联络；高自旋；拓扑封装；重整化群；可复现计算
+\section{问题、范围与相关工作}
+ROOT-GEO I--V 依次研究了空间传播、拓扑封装、几何反馈、统一曲率和内部正定投影。VI 版只把这些作为候选结构，不把它们的经验参数当成已独立测出的物理常数。问题是：能否在不预设四种力为独立本源的前提下找到局部几何动力学，既有健康的传播谱，又能产生可观察的规范结构？
+
+截至本轮检索，2026 年的 Clifford 作用量研究~\cite{alvarez} 提出有限族几何不变量，其较新版本将无鬼判断限制在特定线性化约化扇区；不能把约化结果外推为完整量子一致性。Chkareuli~\cite{chk} 从动态标架和非紧对称性破缺研究超统一。Baptista~\cite{baptista} 考察内部非 Killing 方向与手征相互作用。Spin(4) 几何时空模型~\cite{spin4} 提供另一种时空及暗物质效应的候选解释。Eichhorn~\cite{eichhorn} 综述渐近安全进展；它为下一阶段的重整化流研究提供工具，而不是本稿已完成的计算。高自旋背景场方程研究~\cite{highspin} 直接提示本稿的自由谱不能替代相互作用约束分析。早期 $SO(1,13)$ 统一框架~\cite{so14} 与 ROOT 的纤维选择有直接联系，故本稿不将 14 维分块本身声称为新发明。
+
+计算方法借鉴 2026 年的并行符号枚举~\cite{pse}、链式符号回归~\cite{cosr}、概念驱动发现~\cite{ainewton} 及贝叶斯符号回归~\cite{bayes}。本次实际执行的是精确符号线性代数、有限表示枚举、数值逆解和反例测试，不是运行这些论文的 AI 系统，也没有进行无限搜索、FRG 固定点计算或全宇宙演化模拟。文献收集是定向抽样，并非穷尽性系统综述。
+\section{母几何与协变混合张量}
+令 $x^0=ct$，$\eta=\operatorname{diag}(-1,1,\ldots,1)$，标架 $e$ 为秩四的 $14\times4$ 矩阵，$g=e^T\eta e$ 非退化，定义
+\begin{equation}
+ P=1-eg^{-1}e^T\eta,\quad P^2=P,\quad Pe=0,\quad P^T\eta=\eta P.
+\end{equation}
+$P$ 的像是十维正定空间。设 $\mathbb A$ 为 $\mathfrak{so}(1,13)$ 联络，$DP=\dd P+[\mathbb A,P]$，$\mathbb F=\dd\mathbb A+\mathbb A\wedge\mathbb A$。令
+\begin{equation}
+ \widehat{\mathbb A}=\mathbb A+[P,DP],\qquad C=\mathbb A-\widehat{\mathbb A}=-[P,DP].
+\end{equation}
+由 $D(P^2)=DP$ 得 $P(DP)P=0$，且 $[[P,DP],P]=-DP$，故 $\widehat DP=0$。$C$ 是联络差，在局部变换下为齐次变换的张量；$PCP=(1-P)C(1-P)=0$。于是
+\begin{equation}
+ \mathbb F=\widehat{\mathbb F}+\widehat D C+C\wedge C,\qquad
+ F^P=P\widehat{\mathbb F}P=P(\mathbb F+DP\wedge DP)P.
+\end{equation}
+这使内部规范场可选用正定内积 $-\Tr(K^2)=\Tr(K^TK)$。整个非紧群的迹型却有 13 个反号推进方向；一个全群统一的普通 Yang--Mills 动能并不自动健康。这里选择投影与标架收缩，不声称已经从全群唯一不变量推出。
+
+在适配标架中，混合部分记为 $C_\mu{}^{aI}$，$a=0,1,2,3$，$I=1,\ldots,10$。借助标架降为 $T^I_{\mu\nu}=e_{\nu a} C_\mu{}^{aI}$，在零背景下分为
+\begin{equation}
+ h^I_{\mu\nu}=T^I_{(\mu\nu)},\qquad b^I_{\mu\nu}=T^I_{[\mu\nu]}.
+\end{equation}
+原混合生成元 40 个，每个生成元有四个联络分量，共 160 个场分量；并非 40 个自由传播粒子。后文在一个给定背景、指定二次作用量下得到 80 个实传播极化。这个分解不增加原始张量分量，但需要重新选择动力学。
+\section{混合联络的自由谱：解析推导}
+采用平直背景、所有外部规范场为零，暂按每个内部方向独立计算。质量参数 $\mu_s=m_sc/\hbar>0$ 是逆长度。将 $h,b$ 取为逆长度量纲。对称张量候选拉格朗日密度（整体乘 $\hbar c$）为
+\begin{align}
+ L_s={}&-\tfrac12\partial_\lambda h_{\mu\nu}\partial^\lambda h^{\mu\nu}
+ +\partial_\mu h^{\mu\nu}\partial^\lambda h_{\lambda\nu}
+ -\partial_\mu h^{\mu\nu}\partial_\nu h
+ +\tfrac12\partial_\lambda h\partial^\lambda h\nonumber\\
+ &-\tfrac12\mu_s^2(h_{\mu\nu}h^{\mu\nu}-\beta h^2),\qquad h=\eta^{\mu\nu}h_{\mu\nu}.
+\end{align}
+符号计算使用协变波数 $p_\mu$，$p^2=\eta^{\mu\nu}p_\mu p_\nu$，$d_\mu=p^\nu h_{\mu\nu}$，$t=p^\mu d_\mu$。相差整体符号的 Euler 算符为
+\begin{equation}
+ E_{\mu\nu}=(p^2+\mu_s^2)h_{\mu\nu}-p_\mu d_\nu-p_\nu d_\mu+p_\mu p_\nu h
+ +\eta_{\mu\nu}[t-(p^2+\beta\mu_s^2)h].
+\end{equation}
+直接收缩得到两个恒等式：
+\begin{align}
+ p^\nu E_{\mu\nu}&=\mu_s^2(d_\mu-\beta p_\mu h),\\
+ E^\mu{}_{\mu}&=2t+[-2p^2+(1-4\beta)\mu_s^2]h.
+\end{align}
+场方程为零意味着 $t=\beta p^2 h$，因此
+\begin{equation}
+ [2(\beta-1)p^2+(1-4\beta)\mu_s^2]h=0.
+\end{equation}
+在 $\beta=1$ 处得到 $h=0,d_\mu=0$，剩余 $(p^2+\mu_s^2)h_{\mu\nu}=0$。静止系下 $h_{0\mu}=0$、空间迹为零，六个空间对称分量减去一条迹约束，得五个传播极化。规范归一化取正时，物理横向无迹模的动能为正。
+
+程序显式构造十乘十动量算符；取 $p=(q,0,0,0)$，其行列式（忽略非零整体符号）为
+\begin{equation}
+ \det E\propto \mu_s^8(\mu_s^2-q^2)^5[(1-4\beta)\mu_s^2-2(\beta-1)q^2].
+\end{equation}
+$\beta\ne1$ 时存在额外标量极点（特殊退化点另行分析）；质量项对 $h_{00}$ 的二阶导数比例为 $2(1-\beta)$，只有调谐点保持其线性约束角色。这是已知 Fierz--Pauli 机制在混合几何分解中的复核。不能从自由行列式直接证明带荷相互作用的无鬼性。
+
+反对称张量采用
+\begin{equation}
+ L_b=-\frac1{12}H_{\mu\nu\rho}H^{\mu\nu\rho}-\frac{\mu_b^2}{4}b_{\mu\nu}b^{\mu\nu},\quad H=\dd b,
+\end{equation}
+$H_{\mu\nu\rho}=\partial_\mu b_{\nu\rho}+\partial_\nu b_{\rho\mu}+\partial_\rho b_{\mu\nu}$。变分后取散度给出 $p^\nu b_{\mu\nu}=0$，继而 $(p^2+\mu_b^2)b=0$。静止系仅有三个空间反对称分量；等价自由有质量矢量，物理能量非负。六乘六算符的行列式比例为 $\mu_b^6(\mu_b^2-q^2)^3$。
+
+\begin{table}[ht]\centering\caption{自由传播谱的精确代数检查（单内部方向）}\begin{tabular}{lrrr}\toprule 扇区 & 分量数 & 壳上算符秩 & 传播极化\\\midrule 对称张量 ($\beta=1$)&10&5&5\\反对称二形式&6&3&3\\\bottomrule\end{tabular}\end{table}
+程序以精确有理数构造四组非静止动量，并验证两扇区壳上秩不变。总计十个内部方向给出 $10(5+3)=80$ 个候选极化，尚未对应实际观测粒子。
+\section{因果性、非线性障碍与守恒}
+真实 SI 色散式为
+\begin{equation}
+ \omega^2=c^2k^2+\frac{m^2c^4}{\hbar^2},\qquad
+ v_g=\frac{\dd\omega}{\dd k}=\frac{ck}{\sqrt{k^2+(mc/\hbar)^2}}<c.
+\end{equation}
+主部在自由约束子空间对应波动算符，特征速度为 $c$；群速度验证不是完整相互作用的特征行列式证明。把 $\partial$ 改为 $D$ 会导致 $[D_\mu,D_\nu]h=F_{\mu\nu}\cdot h+R_{\mu\nu}\cdot h$，散度约束发生变化。必须重新建立 Dirac--Bergmann 约束链、哈密顿量、非最小耦合、双曲性和强耦合截止尺度；在此之前，带荷自旋二扇区不能列为健康的完整理论。特别是不能任意加质量来修复非紧群动能的符号。
+
+若最终作用量局部规范不变且微分同胚不变，Noether 恒等式在物质方程满足时给出协变能动张量守恒。当前自由模型验证的是子扇区，不是完整非线性相互作用的守恒证明。引力与旋量投影还需处理约束变分、边界项、手征异常及量子 Ward 恒等式。
+\section{规范耦合的可计算逆问题}
+采用 GUT 归一化 $\alpha_1=(5/3)\alpha_Y$。为可重复演示，固定圆整基准 $M_Z=91.1876$ GeV、$\widehat\alpha_{em}^{-1}=127.95$、$\widehat s_W^2=0.23122$、$\alpha_s=0.1180$；它们是近似输入，不宣称等于最新全局拟合中心值。PDG 2026~\cite{pdg} 是后续精确拟合的参考。单圈 SM 系数 $b=(41/10,-19/6,-7)$。加入两个具有阶跃阈值质量 $M_a$ 的多重态后，
+\begin{equation}
+ A_i(M_U)=A_i(M_Z)-\frac{1}{2\pi}\left[b_i x+\sum_{a=1}^2\Delta b_i^{(a)}y_a\right],
+\quad x=\ln\frac{M_U}{M_Z},\quad y_a=\ln\frac{M_U}{M_a}.
+\end{equation}
+这里 $A_i=1/\alpha_i$，$A_1(M_Z)=(3/5)(1-s_W^2)\alpha_{em}^{-1}$，$A_2=s_W^2\alpha_{em}^{-1}$。以 $D(A)=(A_1-A_2,A_1-A_3)^T$ 表示相对耦合。统一的充要线性条件（在指定单圈阶跃模型内）为
+\begin{equation}
+ \boxed{[D(\Delta b^{(1)}),D(\Delta b^{(2)})]\begin{pmatrix}y_1\\y_2\end{pmatrix}=2\pi D(A(M_Z))-D(b)x.}
+\end{equation}
+对于非奇异系数矩阵 $W$，阈值对数由 $W^{-1}$ 唯一给出。若 $W$ 奇异，本轮跳过（可能存在无解或无穷多解，未穷尽）。完整、质量简并的 SU(5) Dirac $5$ 和 $10$ 的贡献分别为 $(2/3,2/3,2/3)$ 与 $(2,2,2)$，因此 $D(\Delta b)=0$。仅加完整简并多重态不能改变单圈相对耦合，这是精确的筛选规则。
+
+对表示 $(d_3,d_2,Y)$，取 $T$ 为 Dynkin 指标，
+\begin{equation}
+ \Delta b=f\left(\tfrac35 Y^2d_3d_2,T_2d_3,T_3d_2\right),\quad f=\begin{cases}4/3&\text{Dirac 费米子}\\1/3&\text{复标量}\\1/6&\text{实标量}.\end{cases}
+\end{equation}
+枚举 14 个预选表示的不同二元组合，不含重复表示或任意重数；$\log_{10}M_U$ 从 15 到 18 按 0.025 取样，要求 $10^3\le M_a\le M_U$（GeV）且 $A_i(M_U)>1$，这只是简化的弱耦合筛选。共 11011 个组合点，1210 个奇异点跳过，446 个匹配点涉及 14 个不同表示对，最大逆耦合差 $1.42\times10^{-14}$（浮点线性求解残差，不是物理误差）。原始结果见 CSV。
+\begin{table}[ht]\centering\caption{基准 SM 三对耦合相交能量（无新阈值）}\begin{tabular}{lr}\toprule 相交对&能量（GeV）\\\midrule 1--2&$1.03069\times10^{13}$\\1--3&$2.42947\times10^{14}$\\2--3&$9.70676\times10^{16}$\\\bottomrule\end{tabular}\end{table}
+\begin{figure}[ht]\centering\includegraphics[width=.91\linewidth]{../results/running.png}\caption{单圈逆耦合演化。虚线为 SM 基准，实线为人为选择 $M_U=10^{16}$ GeV 的一个双阈值匹配解；不是独立预测。}\end{figure}
+\section{示例匹配、敏感性和引力尺度}
+在 $M_U=10^{16}$ GeV 的采样点中，按最大化较低阈值的纯数值标准选取 Dirac $(1,3,0)$ 与 $(8,1,0)$，其贡献分别为 $(0,8/3,0)$ 和 $(0,0,4)$，得到
+\begin{align}
+ M_1&=7.25724\times10^7\ \mathrm{GeV},&M_2&=3.30974\times10^{11}\ \mathrm{GeV},\\
+ \alpha_U^{-1}&=37.92379,&\max A_i-\min A_i&=7.11\times10^{-15}.
+\end{align}
+这两个表示不是上节混合自旋二与二形式的独立推导结果，也不是已探测的新粒子；须由完整表示分解与质量矩阵确定。几何势、粒子谱、质子衰变、稳定带色遗迹、两圈流及多重态阈值都没有在本轮解决。
+
+固定 $M_U$ 和表示时，质量灵敏度矩阵为
+\begin{equation}
+ \frac{\partial(\ln M_1,\ln M_2)}{\partial(A_1,A_2,A_3)}=-2\pi W^{-1}\begin{pmatrix}1&-1&0\\1&0&-1\end{pmatrix}.
+\end{equation}
+\begin{table}[ht]\centering\caption{仅改变 $\alpha_s$ 输入的示例敏感性；非统计置信区间}\begin{tabular}{rrr}\toprule $\alpha_s$&$M_1$ (GeV)&$M_2$ (GeV)\\\midrule .1171&$7.25724\times10^7$&$2.98787\times10^{11}$\\.1180&$7.25724\times10^7$&$3.30974\times10^{11}$\\.1189&$7.25724\times10^7$&$3.66062\times10^{11}$\\\bottomrule\end{tabular}\end{table}
+
+独立恢复 SI：$c=299792458$ m/s，$h=6.62607015\times10^{-34}$ J s（精确定义），$\hbar=h/(2\pi)$，$G=6.67430\times10^{-11}$ m$^3$ kg$^{-1}$ s$^{-2}$（CODATA 基准~\cite{nist}）。普朗克能量 $E_P=\sqrt{\hbar c^5/G}=1.22089\times10^{19}$ GeV。以通常的量纲估计 $\alpha_G(E)=GE^2/(\hbar c^5)$，在上述匹配尺度为 $6.71\times10^{-7}$，与 $\alpha_U\simeq0.02637$ 差异显著。这不是规范耦合与引力可直接比较的唯一归一化，也不是量子引力重整化群结果，但足以说明三规范耦合相交并不证明四力统一。
+
+若设 $G\propto c^a\hbar^b$，量纲质量指数要求 $b=-1$，长度指数要求 $a+2b=3$，时间指数要求 $-a-b=-2$，三式无解。必须增加独立尺度或可测量的无量纲关系；例如 $G=\xi c^3L_*^2/\hbar$ 仅在 $L_*,\xi$ 独立推导后才是预测。
+\section{母作用量与全体系审计}
+在以上候选几何上，可写出一个有待完成的有效作用量框架：
+\begin{align}
+ S_{\rm cand}=\frac1c\int\dd^4x\sqrt{-g}\bigg[&\frac{c^4}{16\pi G}(R-2\Lambda)
+ -\frac{\hbar c}{4g_{10}^2}\langle F^P_{\mu\nu},F_P^{\mu\nu}\rangle\nonumber\\
+ &+\hbar c\sum_I(L_s^I+L_b^I)+L_{\rm Higgs}+L_{\rm matter}+L_{\rm int}\bigg].
+\end{align}
+\begin{equation}
+ \boxed{\frac{\delta S_{\rm cand}}{\delta(e,\mathbb A,\Phi,\psi,\bar\psi)}=0.}
+\end{equation}
+这里 $L_s,L_b$ 仅明确给定了平直零背景二次部分；$L_{\rm int}$ 未构造，不能把此框架当成定义完备的非线性理论。$R$ 采用逆长度平方量纲；积分内各项为能量密度。四力的低能组织方式是标架曲率与内部 $SU(3)\times SU(2)\times U(1)$ 投影，不是从唯一几何公设推出的必然性。前版 BPS 拓扑下界适用于其磁单极扇区，不能据此把电子解释为磁单极。
+\begin{table}[ht]\centering\small\caption{严格区分数学结果、候选机制和未解物理}\begin{tabular}{p{.29\linewidth}p{.60\linewidth}}\toprule 目标&本轮结论\\\midrule 空间、时间、真实光速&坐标与量纲定义明确；本源选择仍为公设。\\引力、强弱电磁&共同几何表达；三个规范耦合的条件性阈值匹配。\\混合联络、正能量&自由约束谱成立；带荷与非线性鬼自由度尚未排除。\\粒子、质量、三代、自旋&一代 Spin(10) 结构由前版指定；三代及全部质量未预测。\\基本常数&量纲约束已验证；$G,\alpha$ 等未独立预测。\\量子引力、宇宙学&无 UV 完备证明；暗物质、暗能量、初始条件均未求出。\\实验&本轮未拟合原始实测数据；没有发现新粒子。\\\bottomrule\end{tabular}\end{table}
+\section{下一阶段：约束优先的几何发现算法}
+用几何不变量的有限基底生成作用量，先符号消冗余（分部积分、Bianchi 恒等式、代数关系），再进行约束计数和物理极点分析，之后才对数据拟合。优先任务：
+\begin{enumerate}
+\item 枚举 $C$ 的所有独立二次导数及曲率耦合，计算背景依赖的主符号、约束秩与物理极点留数，要求在定义的背景域内稳定、双曲且无超光锥传播；若失败则限制 EFT 适用域或排除。
+\item 构造几何序参量与完整 Spin(10) 表示的质量矩阵，计算手征零模指数、异常、三代、Yukawa 及阈值谱。不能用人为选择的阈值冒充该质量矩阵的特征值。
+\item 加入两圈重整化与匹配、质子寿命和其他独立观测约束；保留留出数据。使用贝叶斯模型选择或复杂度惩罚避免参数过拟合。
+\item 在上述经典验收通过后，研究 BRST、散射幺正性、紫外固定点（FRG 或其他非微扰途径），继而求解带物质三维动态几何和宇宙学观测。
+\end{enumerate}
+搜索目标可写作 $\chi^2_{\rm holdout}+\lambda N_{\rm params}+\gamma C_{\rm expression}$，但硬约束不靠有限惩罚抵消。有限枚举可以不断扩展，不能声称已遍历无限理论。可证伪标准是：不存在健康混合谱、独立阈值不满足匹配、预言违背独立数据，任一都要求修改或淘汰候选。
+\section{可复现性与结论}
+代码使用 Python 3.13.5、NumPy 2.3.5、SymPy 1.14.0、Matplotlib 3.10.8，固定随机种子 20261215。32 项检查通过，包括 250 组适配标架的分块恒等式、四组精确有理数 boost、1000 个 SI 群速度采样和阈值搜索。初次测试因符号表达式结构比较而非代数比较失败，修复记录已保留。历史 V 版压缩包保留原样。本稿尚未同行评议，不声称全部历史程序重新执行，也未进行 Windows 实机测试。代码、数据、图、LaTeX、运行日志和校验清单一同交付。
+
+本轮的可复核贡献是将混合联络的自由传播与阈值逆问题放进一个明确的筛选工程；最关键的开放问题是相互作用下高自旋约束及从单一几何真空独立产生粒子质量谱。只有这些问题和量子一致性、观测检验都解决后，才能宣称物理大统一。
+\begin{thebibliography}{99}\small
+\bibitem{alvarez} P. D. Alvarez, F. Izaurieta, C. Quinzacara, A Geometric Action Principle for Unification of Yang-Mills Fields, Gravity and Matter Fermions, arXiv:2601.19734, 2026, revised v5 (4 Sep). \url{https://arxiv.org/abs/2601.19734}
+\bibitem{chk} J. L. Chkareuli, SL(2N,C) Hyperunification: Dynamical tetrads, induced gravity and composite families, Physics Letters B, 2026. \url{https://www.sciencedirect.com/science/article/pii/S0370269326000614}
+\bibitem{baptista} J. Baptista, Chiral interactions of fermions and massive gauge fields in Kaluza-Klein models, JHEP 05 (2026) 008. \url{https://doi.org/10.1007/JHEP05(2026)008}
+\bibitem{spin4} Spin(4) gauge theory of space, time, gravitation, matter, and dark matter, Phys. Rev. D 113, 124069 (2026). \url{https://doi.org/10.1103/xx3x-s5wj}
+\bibitem{eichhorn} A. Eichhorn, Asymptotically safe quantum gravity and its phenomenology -- a review, arXiv:2606.21522 (2026). \url{https://arxiv.org/abs/2606.21522}
+\bibitem{highspin} Effective equations of motion for massive higher spins with generic gyromagnetic ratio, JHEP 02 (2026) 193. \url{https://doi.org/10.1007/JHEP02(2026)193}
+\bibitem{so14} On unification of gravity and gauge interactions, JHEP 03 (2016) 020. \url{https://doi.org/10.1007/JHEP03(2016)020}
+\bibitem{pse} Discovering physical laws with parallel symbolic enumeration, Nature Computational Science 6, 53--66 (2026). \url{https://doi.org/10.1038/s43588-025-00904-8}
+\bibitem{cosr} Data-driven progressive discovery of physical laws, Phys. Rev. Research 8, 043120 (2 Nov 2026). \url{https://doi.org/10.1103/f2kp-pp4q}
+\bibitem{ainewton} AI-Newton: A concept-driven physical law discovery system without prior physical knowledge, Phys. Rev. Research 8, 043129 (4 Nov 2026). \url{https://doi.org/10.1103/dvvc-4rsr}
+\bibitem{bayes} R. Guimerà and M. Sales-Pardo, Bayesian symbolic regression: automated equation discovery from a physicist's perspective, Phil. Trans. R. Soc. A 384 (2026). \url{https://doi.org/10.1098/rsta.2025.0089}
+\bibitem{pdg} Particle Data Group, Review of Particle Physics (2026). \url{https://pdg.lbl.gov/2026/}
+\bibitem{nist} NIST, CODATA recommended values, 2022 adjustment. \url{https://physics.nist.gov/cuu/Constants/}
+\end{thebibliography}
+\end{document}
